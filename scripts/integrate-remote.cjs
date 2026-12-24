@@ -58,7 +58,7 @@ html = html.replace("</head>", `${headAdditions}\n</head>`);
 const bodyAdditions = `
 <aside class="sticky-cart" aria-label="Handball Spezial offer">
   <div class="sticky-cart__text">Handball Spezial Christmas edition<small>Choose your colour · £110</small></div>
-  <a class="sticky-cart__button" href="${productLink("BD7632")}" target="_blank" rel="noopener noreferrer">Choose your pair <span aria-hidden="true">↗</span></a>
+  <a class="sticky-cart__button" href="${productLink("BD7632")}">Choose your pair <span aria-hidden="true">→</span></a>
 </aside>
 <script>
 (function(){

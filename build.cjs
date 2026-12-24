@@ -21,12 +21,12 @@ const arrow='<svg viewBox="0 0 16 16" aria-hidden="true" class="arr"><path d="M5
 const externalArrow='<svg class="external-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20 19 5M6 5h13v13"/></svg>'
 const flag='<svg viewBox="0 0 18 22" aria-hidden="true"><path d="M2 2h14v18l-7-5-7 5z"/></svg>'
 const play='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l13 8-13 8z"/></svg>'
-const ext=' target="_blank" rel="noopener noreferrer"'
+const ext=''
 const by=id=>stories.find(s=>s.id===id)
 const productLabels={club:'the Liverpool FC edition',fence:'the Arsenal FC edition',street:'Core Black / MUFC Red'}
 function dest(key) {
   const label=productLabels[key]||media[key].name
-  return `<a class="destination shop-action" href="${media[key].page}"${ext}><span>View ${label} at adidas UK<span class="sr"> (opens in a new tab)</span></span>${externalArrow}</a>`
+  return `<a class="destination shop-action" href="${media[key].page}"${ext}><span>View ${label} at adidas UK<span class="sr"></span></span>${externalArrow}</a>`
 }
 function photo(key,hero=false){
  const [alt,,position]=images[key]
