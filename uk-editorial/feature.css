@@ -24,7 +24,7 @@ input{border:2px solid #111;width:100%;border-radius:0;padding:11px 12px;margin-
 .index-link{font:650 16px var(--sans);display:flex;align-items:center;gap:6px}#empty{padding:10px 0 26px}.locked{overflow:hidden}
 .arr{display:inline-block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5}
 .campaign{background:#f7f7f7;padding:8px 16px 12px;border-bottom:1px solid #aaa}
-.adwrap{max-width:970px;margin:auto}.adlabel{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.04em;line-height:16px;margin-bottom:4px;color:#555}
+.adwrap{max-width:970px;margin:auto}
 .banner{display:flex;align-items:center;justify-content:center;gap:28px;min-height:99px;color:white;background:linear-gradient(110deg,#790620,#ac091c 44%,#8e0016);padding:14px 21px}
 .gift{width:70px;color:#ffe4af}.banner strong{display:block;font:760 36px/1.11 var(--sans);letter-spacing:-.027em}
 .adtitle{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:660;color:#ffebbd}
@@ -67,7 +67,7 @@ footer a:hover{text-decoration:underline}footer p{border-top:1px solid var(--lin
  :root{--mast:51px}.mast{padding:0 13px}.brand svg{width:99px}
  .utility{gap:0}.saved{background:white;color:black;width:44px;height:44px;justify-content:center;padding:0}.saved svg{width:17px}.saved:hover,.saved[aria-expanded=true]{background:#eee}
  #menu svg{width:36px}.saved span,.about,.primary,.rail{display:none}
- .wrap{width:calc(100% - 32px)}.campaign{padding:6px 12px 10px}.adlabel{font-size:10px;line-height:13px}
+ .wrap{width:calc(100% - 32px)}.campaign{padding:6px 12px 10px}
  .banner{gap:14px;min-height:0;padding:13px 14px}.gift{width:46px}.banner strong{font-size:26px}.terms{padding-left:15px;font-size:13px}.terms b{font-size:14px}.adtitle{font-size:10px;letter-spacing:.075em}
  .news{font-size:25px;padding:14px 0 22px}
  .front,.secondary,.front-left,.side{display:block;padding:0;border:0}.card.lead{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-bottom:20px}.lead .tile{margin-inline:-16px}
