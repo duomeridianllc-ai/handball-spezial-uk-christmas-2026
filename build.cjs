@@ -60,7 +60,7 @@ function article(s){
 const font=(file,family)=>'@font-face{font-family:'+family+';font-weight:200 900;font-display:swap;src:url(data:font/woff2;base64,'+bytes('fonts/'+file+'.woff2').toString('base64')+') format("woff2")}'
 const insert = {
  css:font('source-serif-4','Editorial')+font('source-sans-3','Interface')+read('feature.css')+'\n'+read('reader.css'),
- masthead:read('masthead.svg'), campaign:read('campaign.html').replace('{{arrow}}',arrow),
+ masthead:read('masthead.svg'), campaign:read('campaign.html'),
  arrow,back,assets:JSON.stringify(assets),script:read('feature.js'),
  lead:card(by('story'),'lead'),
  side:card(by('details'),'first')+card(by('business'),'brief',false)+card(filmIndex[0],'tiny',false,false),
