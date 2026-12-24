@@ -1,32 +1,23 @@
-# UK Christmas edition
+# Jornal UK · Natal 2026
 
-An independent Christmas edition. The BBC masthead supplied with the project is a visual reference. The BBC and adidas have not endorsed or published this edition. The proposed 25–31 December 2026 offer is unconfirmed. The banner, articles and About page share the dates defined in `build.cjs`. This project has no registration, payment or checkout flow.
+Prévia local e independente da edição disponível no repositório [handball-spezial-uk-christmas-2026](https://github.com/duomeridianllc-ai/handball-spezial-uk-christmas-2026). A edição remota é um conceito editorial: não é uma publicação da BBC nem uma confirmação de oferta pela adidas. Este repositório não inclui credenciais ou configuração de publicação.
 
-Open [the front page](jornal/index.html) directly from disk. The [mobile preview](mobile-journal-preview.html) opens the same file at a phone width. The six features, images, films and fonts are embedded. Product links require a connection. Editorial references remain in the source file only. Saved articles use local browser storage if available.
+## Rodar localmente
 
-## Edition map
+- Execute `npm start` nesta pasta com Node, npm e Python 3 disponíveis. O jornal é estático e só a pasta `public/` é servida.
+- Acesse [jornal-uk.localhost:4292](http://jornal-uk.localhost:4292/). O endereço alternativo é [127.0.0.1:4292](http://127.0.0.1:4292/).
+- A prévia de produto é outro projeto. Se ela estiver parada, execute `python3 -m http.server 4291 --bind 127.0.0.1` na pasta `Adidas/jornal/Adidas`, em outro terminal.
 
-| Local route | Contents |
-| --- | --- |
-| [Front page](jornal/index.html#top) | UK Christmas edition |
-| [Culture](jornal/index.html#story) | From the handball court to the terraces |
-| [Football](jornal/index.html#terraces) | Liverpool supporters in Paris in 1981 |
-| [Gift guide](jornal/index.html#details) | Choosing the right shoe and UK size |
-| [Style](jornal/index.html#colour) | Colours, checks and trim |
-| [Everyday life](jornal/index.html#care) | Suede care after a winter walk |
-| [Business](jornal/index.html#business) | What the third-quarter figures measure |
-| [In Pictures](jornal/index.html#pictures) | Five matchday photographs |
-| [Films](jornal/index.html#films) | Magic Lime and [Collegiate Navy](jornal/index.html#second-film) |
-| [About](jornal/index.html#about) | Edition details and campaign status |
+## Editar e verificar
 
-## Editing and checking
+`public/index.html` é a edição single-file gerada pelo repositório remoto. Os 11 SKUs usados na matéria apontam para o projeto de produto local, por exemplo `http://product-uk.localhost:4291/#KZ6705`. O CTA fixo usa `BD7632`. As imagens, vídeos, navegação, pesquisa e artigos permanecem embutidos na edição remota.
 
-Use Node.js and Google Chrome. Run `node build.cjs` in this folder to regenerate the single-file edition, then copy the result to the reader folder if needed. With Playwright available, run `npm test`. The browser checks cover ten widths, local search, saved stories, full photographs, history, original fragments, navigation and media controls. There are two collection links on the front page and 17 product links for 11 distinct adidas UK products across the articles, gallery and films. Shop requests are intercepted in the destination test.
+O jornal persiste os parâmetros de campanha na chave `kango-campaign-attributes-v1`, carrega UTMify e Google Analytics e adiciona as UTMs aos links do produto. Em produção, defina `window.CAMPAIGN_PRODUCT_ORIGIN` antes dos scripts para apontar ao domínio publicado da página de produto; localmente o padrão é `http://product-uk.localhost:4291/`.
 
-Copy, captions, sources and focal points are in `uk-editorial/edition.cjs`. The layout, ad, styles and behaviour live in `uk-editorial/feature.html`, `campaign.html`, `feature.css`, `reader.css` and `feature.js`. The builder checks the project’s two media manifests and reconciles the chart. The business figures come from the adidas third-quarter results kept in the editorial references.
+Com os dois servidores ativos e o Google Chrome instalado, use `npm install` e `npm test`. O teste verifica o layout em duas larguras, o CTA fixo, os scripts, a persistência das UTMs e os 11 SKUs, incluindo o preço de £110 na página de produto.
 
-## Reference and differences
+Para regenerar a integração a partir de outra cópia do jornal remoto:
 
-The public [BBC News front page](https://www.bbc.com/news) informed the desktop grid, centred masthead, menu, navigation and mobile image order. Only the UK edition lives here. Saved articles and an information link replace account actions. The two navigation rows are tailored to the available features. Navigation links stay within this edition. The advertising concept is smaller than a live display slot. There are no advertising scripts, live news feeds or trackers.
-
-This design uses Source Serif 4 and Source Sans 3 in place of BBC Reith. See the SIL Open Font Licences in `uk-editorial/fonts`. The original five photographs, two silent films and UK product destinations are listed in `uk-editorial/media/uk.json`. Six additional adidas catalogue photographs are recorded in `uk-editorial/media/features.json`. Images, films and trade marks belong to their respective owners. Review permissions and replace third-party identity before any public distribution.
+```sh
+node scripts/integrate-remote.cjs /caminho/para/handball-repo/jornal/index.html
+```

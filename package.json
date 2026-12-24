@@ -1,12 +1,13 @@
 {
-  "name": "handball-spezial-uk-christmas-2026",
-  "version": "1.0.0",
+  "name": "jornal-uk-christmas-2026",
   "private": true,
   "scripts": {
     "build": "node build.cjs",
-    "test": "node check-uk.cjs && node check-uk-links.cjs"
+    "start": "python3 -m http.server 4292 --bind 127.0.0.1 --directory public",
+    "test": "node checks/links.cjs",
+    "test:source": "node check-uk.cjs && node check-uk-links.cjs"
   },
   "devDependencies": {
-    "playwright": "1.62.1"
+    "playwright": "1.65.1"
   }
 }
