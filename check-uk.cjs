@@ -38,7 +38,7 @@ async function check(browser,width){
     assert.match(await p.locator('footer').innerText(),/Not a BBC publication/)
     assert.equal(await p.locator('.adlabel').count(),0)
     assert.equal(await p.locator('.adwrap > .banner:only-child').count(),1)
-    assert.match(await p.locator('.banner .adtitle').innerText(),/Christmas proposal/i)
+    assert.equal(await p.locator('.banner .adtitle').textContent(),'Handball Spezial')
     assert.equal(await p.locator('.banner .adtitle').isVisible(),true)
     assert.match(await p.locator('#about').textContent(),/no confirmed UK offer/i)
     assert.match(await p.locator('.campaign strong').textContent(),/buy one, get one free/i)
