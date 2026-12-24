@@ -22,7 +22,7 @@ const flag='<svg viewBox="0 0 18 22" aria-hidden="true"><path d="M2 2h14v18l-7-5
 const play='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l13 8-13 8z"/></svg>'
 const ext=' target="_blank" rel="noopener noreferrer"'
 const by=id=>stories.find(s=>s.id===id)
-const name=key=>key==='club'?'Liverpool FC':media[key].name
+const name=key=>key==='club'?'the Liverpool FC Handball Spezial':media[key].name
 function dest(key) {
   return '<a class="destination" href="'+media[key].page+'"'+ext+'>See '+name(key)+' on adidas UK <span aria-hidden="true">↗</span></a>'
 }
@@ -35,7 +35,7 @@ function frame(key,product=''){
  return '<figure><button class="enlarge" type="button" aria-label="Enlarge photograph">'+photo(key)+'<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7M3 14v7h7"/></svg></span></button><figcaption>'+caption+'</figcaption>'+(product?dest(product):'')+'</figure>'
 }
 const filmIndex=[
- {id:'films',section:'Video',image:'steps',title:'Magic Lime on the move',deck:'Watch the pale green stripes on a pair of socks echo the suede below.',key:'lime'},
+ {id:'films',section:'Video',image:'steps',title:'Magic Lime on the move',deck:'Watch how the white stripes stand out against the pale green suede.',key:'lime'},
  {id:'second-film',section:'Video',image:'fence',title:'Collegiate Navy from every angle',deck:'Watch the outline of the gum sole as the navy trainer turns.',key:'navy'}
 ]
 const countWords=s=>s.body?s.body.map(b=>typeof b==='string'?b:b.offer?.text||'').join(' ').replace(/<[^>]+>/g,'').trim().split(/\s+/).length:0
@@ -52,10 +52,11 @@ const delta=sales[1][1]-sales[0][1]
 assert(delta===622 && Math.round(delta*100/sales[0][1])===9)
 assert.deepEqual(sales.map(x=>x[1]),[18735-12105,20587-13335])
 const chart='<figure class="chart"><h3>Adidas global revenue</h3>'+sales.map(([label,n])=>'<div class="bar"><span>'+label+'</span><div><i style="width:'+n/80+'%"></i></div><b>€'+n.toLocaleString('en-GB')+'m</b></div>').join('')+'<figcaption>Worldwide revenue in euros, July to September. Bars start at zero.</figcaption></figure>'
+const offerDates='<time datetime="2026-12-25">25</time>–<time datetime="2026-12-31">31 December 2026</time>'
 function offerNote({heading,text,question,answer}){
  return `<aside class="offer-note" aria-label="Buy one, get one free">
   <strong class="offer-label">Buy one, get one free</strong>
-  <p class="offer-status">Adidas UK has not confirmed this proposed offer for <span>24–31 December 2026</span>.</p>
+  <p class="offer-status">Adidas UK has not confirmed this proposed offer for <span>${offerDates}</span>.</p>
   <h2>${heading}</h2>
   <p>${text}</p>
   <details>
@@ -72,7 +73,7 @@ function article(s){
 const font=(file,family)=>'@font-face{font-family:'+family+';font-weight:200 900;font-display:swap;src:url(data:font/woff2;base64,'+bytes('fonts/'+file+'.woff2').toString('base64')+') format("woff2")}'
 const insert = {
  css:font('source-serif-4','Editorial')+font('source-sans-3','Interface')+read('feature.css')+'\n'+read('reader.css'),
- masthead:read('masthead.svg'), campaign:read('campaign.html'),
+ masthead:read('masthead.svg'), offerDates,
  arrow,back,assets:JSON.stringify(assets),script:read('feature.js'),
  lead:card(by('story'),'lead'),
  side:card(by('details'),'first')+card(by('business'),'brief',false)+card(filmIndex[0],'tiny',false,false),
@@ -83,7 +84,7 @@ const insert = {
  films:filmIndex.map((s,i)=>'<figure class="film" '+(i?'id="second-film"':'')+'><h2>'+s.title+'</h2><video data-asset="'+s.key+'" controls muted playsinline loop preload="auto" aria-label="'+s.title+' — silent film"></video><figcaption>'+s.deck+'</figcaption>'+dest(s.key)+(i?'':'<a href="#second-film" class="jump">Next film '+arrow+'</a>')+'</figure>').join(''),
  gallery:['fence','turnstile','stands','street','steps'].map(k=>frame(k)).join('')
 }
-const html=read('feature.html').replace(/{{(\w+)}}/g,(_,key)=>{assert(Object.hasOwn(insert,key),key);return insert[key]})
+const html=read('feature.html').replace('{{campaign}}',read('campaign.html')).replace(/{{(\w+)}}/g,(_,key)=>{assert(Object.hasOwn(insert,key),key);return insert[key]})
 assert(!html.match(/{{\w+}}/))
 const out=path.join(__dirname,'jornal')
 fs.mkdirSync(out,{recursive:true})

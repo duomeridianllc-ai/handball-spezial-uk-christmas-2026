@@ -1,6 +1,6 @@
 # UK Christmas edition
 
-A private, independent design preview. The BBC masthead supplied with the project is a visual reference. The BBC and adidas have not endorsed or published this edition. The proposed 24–31 December 2026 advertisement is unconfirmed. This project has no registration, payment or checkout flow.
+An independent Christmas edition. The BBC masthead supplied with the project is a visual reference. The BBC and adidas have not endorsed or published this edition. The proposed 25–31 December 2026 offer is unconfirmed. The banner, articles and About page share the dates defined in `build.cjs`. This project has no registration, payment or checkout flow.
 
 Open [the front page](jornal/index.html) directly from disk. The [mobile preview](mobile-journal-preview.html) opens the same file at a phone width. The six features, images, films and fonts are embedded. Product links require a connection. Editorial references remain in the source file only. Saved articles use local browser storage if available.
 
