@@ -15,6 +15,20 @@ figcaption{display:block;color:#55585b;font:15px/1.35 var(--sans);margin:8px 0 0
 .read p.standfirst{font-weight:650;font-size:21px;line-height:1.42;letter-spacing:-.012em}
 .read h2:not(.card h2){font:665 29px/1.14 var(--serif);letter-spacing:-.017em;margin:29px 0 13px}
 .read p a,.credits a,figcaption a{text-decoration:underline;text-underline-offset:3px;font-weight:620}.read p a:hover,.credits a:hover,figcaption a:hover{color:var(--red)}
+.offer-note{margin:30px 0;border-top:3px solid var(--red);border-bottom:1px solid #b6b6b6;padding-top:13px;break-inside:avoid}
+.offer-label{display:block;color:var(--red);font:730 18px/1.2 var(--sans)}
+.offer-note .offer-status{margin:5px 0 0;font:400 15px/1.35 var(--sans);color:var(--grey);text-wrap:balance}
+.offer-status span{white-space:nowrap}
+.read .offer-note h2:not(.card h2){margin:16px 0 9px;font-size:clamp(23px,4vw,27px);text-wrap:pretty}
+.offer-note h2+p{margin:0 0 15px}
+.offer-note details{border-top:1px solid var(--line)}
+.offer-note summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;min-height:48px;font:680 17px/1.25 var(--sans)}
+.offer-note summary::-webkit-details-marker{display:none}
+.offer-note summary::after{content:"";flex:none;width:16px;height:16px;margin-right:4px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}
+.offer-note details[open] summary::after{background-size:100% 2px,0 0}
+.offer-note summary:hover,.offer-note summary:focus-visible{color:var(--red)}
+.offer-note summary:focus-visible{outline:3px solid #1870bc;outline-offset:3px}
+.offer-note details p{font:400 17px/1.45 var(--sans);margin:10px 0 16px}
 .credits{padding-left:20px}.credits li{padding:4px 0}
 .next{margin-top:36px;padding:12px 0 0;border-top:2px solid #222}.next>span{font-weight:700;text-transform:uppercase;font-size:17px}
 .related{margin-top:14px;display:grid;gap:16px;grid-template-columns:35% 1fr}.related h2{margin:0;font-size:21px}

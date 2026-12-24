@@ -41,7 +41,8 @@ function showList(){
    if(only&&!favourites.has(id))continue
    const item=$(r.href)
    const body=item?[...item.children].filter(n=>!n.matches('.next,.back,.byline,#second-film')).map(n=>n.textContent):[]
-   const copy=[r.title,r.category,...body].join(' ').toLocaleLowerCase('en-GB')
+   const keywords=item?.querySelector('.offer-note')?'buy one get one free bogof two for one':''
+   const copy=[r.title,r.category,keywords,...body].join(' ').toLocaleLowerCase('en-GB')
    if(query&&!copy.includes(query))continue
    const a=document.createElement('a'), tag=document.createElement('small')
    a.href=r.href

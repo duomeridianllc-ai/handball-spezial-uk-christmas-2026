@@ -38,7 +38,7 @@ const filmIndex=[
  {id:'films',section:'Video',image:'steps',title:'Magic Lime on the move',deck:'Watch the pale green stripes on a pair of socks echo the suede below.',key:'lime'},
  {id:'second-film',section:'Video',image:'fence',title:'Collegiate Navy from every angle',deck:'Watch the outline of the gum sole as the navy trainer turns.',key:'navy'}
 ]
-const countWords=s=>s.body?s.body.filter(x=>typeof x==='string').join(' ').replace(/<[^>]+>/g,'').trim().split(/\s+/).length:0
+const countWords=s=>s.body?s.body.map(b=>typeof b==='string'?b:b.offer?.text||'').join(' ').replace(/<[^>]+>/g,'').trim().split(/\s+/).length:0
 const readTime=s=>Math.max(1,Math.ceil(countWords(s)/220))+' min read'
 function meta(s){return '<div class="meta">'+(s.key?'Silent film':readTime(s))+'<span>'+s.section+'</span></div>'}
 function card(s,kind='',pic=true,desc=true){
@@ -52,7 +52,19 @@ const delta=sales[1][1]-sales[0][1]
 assert(delta===622 && Math.round(delta*100/sales[0][1])===9)
 assert.deepEqual(sales.map(x=>x[1]),[18735-12105,20587-13335])
 const chart='<figure class="chart"><h3>Adidas global revenue</h3>'+sales.map(([label,n])=>'<div class="bar"><span>'+label+'</span><div><i style="width:'+n/80+'%"></i></div><b>€'+n.toLocaleString('en-GB')+'m</b></div>').join('')+'<figcaption>Worldwide revenue in euros, July to September. Bars start at zero.</figcaption></figure>'
-const part=b=>typeof b==='string'?'<p>'+b+'</p>':b.h?'<h2>'+b.h+'</h2>':b.chart?chart:frame(b.photo,b.product)
+function offerNote({heading,text,question,answer}){
+ return `<aside class="offer-note" aria-label="Buy one, get one free">
+  <strong class="offer-label">Buy one, get one free</strong>
+  <p class="offer-status">Adidas UK has not confirmed this proposed offer for <span>24–31 December 2026</span>.</p>
+  <h2>${heading}</h2>
+  <p>${text}</p>
+  <details>
+   <summary>${question}</summary>
+   <p>${answer}</p>
+  </details>
+ </aside>`
+}
+const part=b=>typeof b==='string'?'<p>'+b+'</p>':b.h?'<h2>'+b.h+'</h2>':b.chart?chart:b.offer?offerNote(b.offer):frame(b.photo,b.product)
 function article(s){
  const next=by(s.next)
  return '<article id="'+s.id+'" class="page read" hidden>'+back+'<div class="kicker">'+s.section+'</div><h1>'+s.title+'</h1><div class="byline"><span>Christmas 2026 <i></i> '+readTime(s)+'</span><button type="button" class="save" aria-pressed="false" data-save="'+s.id+'">'+flag+'<span>Save</span></button></div>'+frame(s.image,s.id==='colour'?'red':'')+'<p class="standfirst">'+s.deck+'</p>'+s.body.map(part).join('')+'<div class="next"><span>Read next</span>'+card(next,'related',true,false)+'</div></article>'

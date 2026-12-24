@@ -27,6 +27,11 @@ async function check(browser,width){
     assert.doesNotMatch((await p.locator('nav, main, footer, #sections').allTextContents()).join(' '),/\bSources?\s*[:&]|Sources and credits/i)
     assert.equal(await p.locator('.banner').getAttribute('href'),'https://www.adidas.co.uk/spezial')
     assert.equal(await p.locator('article .standfirst').count(),6)
+    const notes=p.locator('article .offer-note')
+    assert.equal(await notes.count(),6)
+    assert.equal(new Set(await notes.locator('h2').allTextContents()).size,6)
+    assert.equal(new Set(await notes.locator('summary').allTextContents()).size,6)
+    assert(await notes.locator('.offer-status').evaluateAll(ps=>ps.every(el=>/not confirmed.*24–31 December 2026/.test(el.textContent))))
     assert.equal(await p.locator('h1:visible').count(),1)
     assert.equal(await p.locator('.brand svg').count(),1)
     assert.equal(await p.locator('.preview').count(),0)
@@ -57,6 +62,10 @@ async function check(browser,width){
     }
     await p.click('#menu')
     await visible('#sections')
+    for(const term of ['buy one get one','BOGOF']){
+      await p.fill('#search',term)
+      assert.equal(await p.locator('#results a').count(),6)
+    }
     await p.fill('#search','Paris')
     assert.equal(await p.locator('#results a').count(),1)
     await p.click('#results a')
@@ -79,6 +88,25 @@ async function check(browser,width){
     await p.goBack()
     await visible('#top')
     if(width===390||width===1360||width===320){
+      for(const id of ['story','details','business','terraces','colour','care']){
+        await p.goto(pageURL+'#'+id)
+        const note=p.locator('#'+id+' .offer-note')
+        const toggle=note.locator('summary'), answer=note.locator('details p')
+        assert(await note.isVisible())
+        assert.match(await note.locator('.offer-label').innerText(),/Buy one, get one free/)
+        assert(await toggle.evaluate(s=>s.getBoundingClientRect().height>=44))
+        assert(await answer.isHidden())
+        if(small)await toggle.tap()
+        else{await toggle.focus();await p.keyboard.press('Enter')}
+        await answer.waitFor({state:'visible'})
+        await sizeCheck()
+        if(width===390||width===1360){
+          await note.evaluate(el=>el.scrollIntoView({block:'center'}))
+          await shot(p,'offer-'+id+'-'+width)
+        }
+        await toggle.click()
+        assert(await answer.isHidden())
+      }
       for(const id of ['colour','business','care','details','pictures','about']){
         await p.click('#menu')
         if(id==='about')await p.click('.index-link')
