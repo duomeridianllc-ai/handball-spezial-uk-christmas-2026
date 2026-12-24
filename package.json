@@ -1,0 +1,12 @@
+{
+  "name": "handball-spezial-uk-christmas-2026",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node check-uk.cjs && node check-uk-links.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

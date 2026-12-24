@@ -1,0 +1,65 @@
+{
+  "hero": {
+    "id": "KZ6705",
+    "name": "Grey Strata",
+    "colour": "Grey Strata / Off White / Gum",
+    "page": "https://www.adidas.co.uk/handball-spezial-shoes/KZ6705.html",
+    "source": "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/52326dc3360a42bd8373cf158af46dcd_9366/Handball_Spezial_Shoes_Grey_KZ6705_HM1.jpg",
+    "url": "https://assets.adidas.com/images/w_1400,q_90/52326dc3360a42bd8373cf158af46dcd_9366/Handball_Spezial_Shoes_Grey_KZ6705_HM1.jpg",
+    "file": "KZ6705.jpg"
+  },
+  "club": {
+    "id": "KI5241",
+    "name": "Liverpool FC",
+    "colour": "Cloud White / Strawberry Red / Grey Two",
+    "page": "https://www.adidas.co.uk/liverpool-fc-handball-spezial-shoes/KI5241.html",
+    "source": "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/ee2b51b05b29407b90952a47bb40496d_9366/Liverpool_FC_Handball_Spezial_Shoes_White_KI5241_01_00_standard_hover.jpg",
+    "url": "https://assets.adidas.com/images/w_1400,q_90/ee2b51b05b29407b90952a47bb40496d_9366/Liverpool_FC_Handball_Spezial_Shoes_White_KI5241_01_00_standard_hover.jpg",
+    "file": "KI5241.jpg"
+  },
+  "check": {
+    "id": "KI2970",
+    "name": "Khaki Three",
+    "colour": "Khaki Three / Dusky Bronze / Gum",
+    "page": "https://www.adidas.co.uk/handball-spezial-shoes/KI2970.html",
+    "source": "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/60fdeacb6b1841d1826cfeebcfe16800_9366/HANDBALL_SPEZIAL_SHOES_Beige_KI2970_04_standard.jpg",
+    "url": "https://assets.adidas.com/images/w_1400,q_90/60fdeacb6b1841d1826cfeebcfe16800_9366/HANDBALL_SPEZIAL_SHOES_Beige_KI2970_04_standard.jpg",
+    "file": "KI2970.jpg"
+  },
+  "red": {
+    "id": "KI8686",
+    "name": "Shadow Red",
+    "colour": "Shadow Red / Cream White / Gum",
+    "page": "https://www.adidas.co.uk/handball-spezial-shoes/KI8686.html",
+    "source": "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/c557bd79b5684af6b07e27b872fbb707_9366/HANDBALL_SPEZIAL_SHOES_Burgundy_KI8686_01_00_standard.jpg",
+    "url": "https://assets.adidas.com/images/w_1400,q_90/c557bd79b5684af6b07e27b872fbb707_9366/HANDBALL_SPEZIAL_SHOES_Burgundy_KI8686_01_00_standard.jpg",
+    "file": "KI8686.jpg"
+  },
+  "black": {
+    "id": "DB3021",
+    "name": "Core Black",
+    "colour": "Core Black / Cloud White / Gum",
+    "page": "https://www.adidas.co.uk/handball-spezial-shoes/DB3021.html",
+    "source": "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/96c5eb48a9074ee9889aa96d0110ca89_9366/Handball_Spezial_Shoes_Black_DB3021_02_standard_hover.jpg",
+    "url": "https://assets.adidas.com/images/w_1400,q_90/96c5eb48a9074ee9889aa96d0110ca89_9366/Handball_Spezial_Shoes_Black_DB3021_02_standard_hover.jpg",
+    "file": "DB3021.jpg"
+  },
+  "lime": {
+    "id": "KZ7621",
+    "name": "Magic Lime",
+    "colour": "Magic Lime / Core White / Gum",
+    "page": "https://www.adidas.co.uk/handball-spezial-shoes/KZ7621.html",
+    "source": "https://assets.adidas.com/videos/w_500%2Cf_auto%2Cq_auto/23a0dfaecc72418db1d4e24cca515f99_d98c/Handball_Spezial_Shoes_Green_KZ7621_video.jpg",
+    "url": "https://assets.adidas.com/videos/w_720,q_auto/23a0dfaecc72418db1d4e24cca515f99_d98c/Handball_Spezial_Shoes_Green_KZ7621_video.mp4",
+    "file": "KZ7621.mp4"
+  },
+  "navy": {
+    "id": "BD7633",
+    "name": "Collegiate Navy",
+    "colour": "Collegiate Navy / Clear Sky / Gum5",
+    "page": "https://www.adidas.co.uk/handball-spezial-shoes/BD7633.html",
+    "source": "https://assets.adidas.com/videos/w_500%2Cf_auto%2Cq_auto/0e816d87a0544286bbbabf78e05643c4_d98c/Handball_Spezial_Shoes_Blue_BD7633_video.jpg",
+    "url": "https://assets.adidas.com/videos/w_1280,q_90/0e816d87a0544286bbbabf78e05643c4_d98c/Handball_Spezial_Shoes_Blue_BD7633_video.mp4",
+    "file": "BD7633-HD.mp4"
+  }
+}

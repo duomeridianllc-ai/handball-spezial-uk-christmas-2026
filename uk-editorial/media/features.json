@@ -1,0 +1,50 @@
+{
+  "stands": {
+    "id": "LB8150",
+    "name": "Night Indigo",
+    "page": "https://www.adidas.co.uk/handball-spezial-licensed-shoes/LB8150.html",
+    "source": "https://assets.adidas.com/images/w_1400,q_90/93dee39bb7674cceb32db444f0fa6088_9366/handball-spz-uk-lb8150-02.jpg",
+    "file": "LB8150-editorial.jpg",
+    "num": "02"
+  },
+  "turnstile": {
+    "id": "LB8143",
+    "name": "EQT Green",
+    "page": "https://www.adidas.co.uk/handball-spezial-licensed-shoes/LB8143.html",
+    "source": "https://assets.adidas.com/images/w_1400,q_90/d02c87c933a747e5b5627928e6a3ae2a_9366/handball-spz-uk-lb8143-02.jpg",
+    "file": "LB8143-editorial.jpg",
+    "num": "02"
+  },
+  "street": {
+    "id": "LB8144",
+    "name": "Core Black and red",
+    "page": "https://www.adidas.co.uk/handball-spezial-licensed-shoes/LB8144.html",
+    "source": "https://assets.adidas.com/images/w_1400,q_90/dcdae7b0f36140a0ba1f12f3ff8fcbd3_9366/handball-spz-uk-lb8144-02.jpg",
+    "file": "LB8144-editorial.jpg",
+    "num": "02"
+  },
+  "steps": {
+    "id": "KZ7621",
+    "name": "Magic Lime",
+    "page": "https://www.adidas.co.uk/handball-spezial-shoes/KZ7621.html",
+    "source": "https://assets.adidas.com/images/w_1400,q_90/6b16033634d742bda5212c917533ed61_9366/handball-spz-uk-kz7621-03.jpg",
+    "file": "KZ7621-editorial.jpg",
+    "num": "03"
+  },
+  "laces": {
+    "id": "KZ6705",
+    "name": "Grey Strata",
+    "page": "https://www.adidas.co.uk/handball-spezial-shoes/KZ6705.html",
+    "source": "https://assets.adidas.com/images/w_1400,q_90/0f88c4a362c34d69b4bed1485d3c339a_9366/handball-spz-uk-kz6705-03.jpg",
+    "file": "KZ6705-editorial.jpg",
+    "num": "03"
+  },
+  "fence": {
+    "id": "LB1308",
+    "name": "Off White",
+    "page": "https://www.adidas.co.uk/arsenal-fc-handball-spezial-licensed-shoes/LB1308.html",
+    "source": "https://assets.adidas.com/images/w_1400,q_90/8df5ca2369c741ae89b6eab885ad71d2_9366/handball-spz-uk-lb1308-02.jpg",
+    "file": "LB1308-editorial.jpg",
+    "num": "02"
+  }
+}
