@@ -21,7 +21,7 @@ Open [the front page](jornal/index.html) directly from disk. The [mobile preview
 
 ## Editing and checking
 
-Use Node.js and Google Chrome. Run `node build.cjs` in this folder to regenerate the single-file edition, then copy the result to the reader folder if needed. With Playwright available, run `npm test`. The browser checks cover ten widths, local search, saved stories, full photographs, history, original fragments, navigation, media controls and seven product links. Shop requests are intercepted in the destination test.
+Use Node.js and Google Chrome. Run `node build.cjs` in this folder to regenerate the single-file edition, then copy the result to the reader folder if needed. With Playwright available, run `npm test`. The browser checks cover ten widths, local search, saved stories, full photographs, history, original fragments, navigation and media controls. There are two collection links on the front page and 17 product links for 11 distinct adidas UK products across the articles, gallery and films. Shop requests are intercepted in the destination test.
 
 Copy, captions, sources and focal points are in `uk-editorial/edition.cjs`. The layout, ad, styles and behaviour live in `uk-editorial/feature.html`, `campaign.html`, `feature.css`, `reader.css` and `feature.js`. The builder checks the project’s two media manifests and reconciles the chart. The business figures come from the adidas third-quarter results kept in the editorial references.
 

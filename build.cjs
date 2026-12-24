@@ -1,7 +1,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const assert = require('node:assert/strict')
-const {stories, images} = require('./uk-editorial/edition.cjs')
+const {stories, images, sources} = require('./uk-editorial/edition.cjs')
 const root = path.join(__dirname, 'uk-editorial')
 const read = file => fs.readFileSync(path.join(root,file),'utf8')
 const media = {...JSON.parse(read('media/uk.json')), ...JSON.parse(read('media/features.json'))}
@@ -18,21 +18,23 @@ for (const [key,m] of Object.entries(media)) {
   assets[key]='data:'+(film?'video/mp4':'image/jpeg')+';base64,'+buf.toString('base64')
 }
 const arrow='<svg viewBox="0 0 16 16" aria-hidden="true" class="arr"><path d="M5 2l6 6-6 6"/></svg>'
+const externalArrow='<svg class="external-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20 19 5M6 5h13v13"/></svg>'
 const flag='<svg viewBox="0 0 18 22" aria-hidden="true"><path d="M2 2h14v18l-7-5-7 5z"/></svg>'
 const play='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l13 8-13 8z"/></svg>'
 const ext=' target="_blank" rel="noopener noreferrer"'
 const by=id=>stories.find(s=>s.id===id)
-const name=key=>key==='club'?'the Liverpool FC Handball Spezial':media[key].name
+const productLabels={club:'the Liverpool FC edition',fence:'the Arsenal FC edition',street:'Core Black / MUFC Red'}
 function dest(key) {
-  return '<a class="destination" href="'+media[key].page+'"'+ext+'>See '+name(key)+' on adidas UK <span aria-hidden="true">↗</span></a>'
+  const label=productLabels[key]||media[key].name
+  return `<a class="destination shop-action" href="${media[key].page}"${ext}><span>View ${label} at adidas UK<span class="sr"> (opens in a new tab)</span></span>${externalArrow}</a>`
 }
 function photo(key,hero=false){
  const [alt,,position]=images[key]
  return '<img data-asset="'+key+'" style="object-position:'+position+'" alt="'+alt+'"'+(hero?' fetchpriority="high"':'')+'>'
 }
-function frame(key,product=''){
+function frame(key){
  const [,caption]=images[key]
- return '<figure><button class="enlarge" type="button" aria-label="Enlarge photograph">'+photo(key)+'<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7M3 14v7h7"/></svg></span></button><figcaption>'+caption+'</figcaption>'+(product?dest(product):'')+'</figure>'
+ return '<figure><button class="enlarge" type="button" aria-label="Enlarge photograph">'+photo(key)+'<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7M3 14v7h7"/></svg></span></button><figcaption>'+caption+'</figcaption>'+dest(key)+'</figure>'
 }
 const filmIndex=[
  {id:'films',section:'Video',image:'steps',title:'Magic Lime on the move',deck:'Watch how the white stripes stand out against the pale green suede.',key:'lime'},
@@ -65,16 +67,16 @@ function offerNote({heading,text,question,answer}){
   </details>
  </aside>`
 }
-const part=b=>typeof b==='string'?'<p>'+b+'</p>':b.h?'<h2>'+b.h+'</h2>':b.chart?chart:b.offer?offerNote(b.offer):frame(b.photo,b.product)
+const part=b=>typeof b==='string'?'<p>'+b+'</p>':b.h?'<h2>'+b.h+'</h2>':b.chart?chart:b.offer?offerNote(b.offer):frame(b.photo)
 function article(s){
  const next=by(s.next)
- return '<article id="'+s.id+'" class="page read" hidden>'+back+'<div class="kicker">'+s.section+'</div><h1>'+s.title+'</h1><div class="byline"><span>Christmas 2026 <i></i> '+readTime(s)+'</span><button type="button" class="save" aria-pressed="false" data-save="'+s.id+'">'+flag+'<span>Save</span></button></div>'+frame(s.image,s.id==='colour'?'red':'')+'<p class="standfirst">'+s.deck+'</p>'+s.body.map(part).join('')+'<div class="next"><span>Read next</span>'+card(next,'related',true,false)+'</div></article>'
+ return '<article id="'+s.id+'" class="page read" hidden>'+back+'<div class="kicker">'+s.section+'</div><h1>'+s.title+'</h1><div class="byline"><span>Christmas 2026 <i></i> '+readTime(s)+'</span><button type="button" class="save" aria-pressed="false" data-save="'+s.id+'">'+flag+'<span>Save</span></button></div>'+frame(s.image)+'<p class="standfirst">'+s.deck+'</p>'+s.body.map(part).join('')+'<div class="next"><span>Read next</span>'+card(next,'related',true,false)+'</div></article>'
 }
 const font=(file,family)=>'@font-face{font-family:'+family+';font-weight:200 900;font-display:swap;src:url(data:font/woff2;base64,'+bytes('fonts/'+file+'.woff2').toString('base64')+') format("woff2")}'
 const insert = {
  css:font('source-serif-4','Editorial')+font('source-sans-3','Interface')+read('feature.css')+'\n'+read('reader.css'),
- masthead:read('masthead.svg'), offerDates,
- arrow,back,assets:JSON.stringify(assets),script:read('feature.js'),
+ masthead:read('masthead.svg'), offerDates, collectionUrl:sources.range[1],
+ arrow,externalArrow,back,assets:JSON.stringify(assets),script:read('feature.js'),
  lead:card(by('story'),'lead'),
  side:card(by('details'),'first')+card(by('business'),'brief',false)+card(filmIndex[0],'tiny',false,false),
  secondary:['terraces','colour','care'].map(id=>card(by(id))).join(''),

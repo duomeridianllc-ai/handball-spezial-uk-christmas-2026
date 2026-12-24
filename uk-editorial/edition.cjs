@@ -34,7 +34,7 @@ const stories = [
     'The football supporters who took a shine to it had a different use for a pair of trainers. On a Saturday afternoon, the right shoes could tell the person next to you where you had been.',
     {h:'A shoe for a different sport'},
     'Adidas introduced the Handball Spezial in 1979. The original combined a suede upper with a low sole, keeping the foot close to the court.',
-    {photo:'hero', product:'hero'},
+    {photo:'hero'},
     'By the mid-1980s, the shoe was already being worn at football grounds. It was part of a wider interest in continental sportswear. Supporters travelling abroad for European ties could bring back a pair that was difficult to find in their local shops.',
     {h:'What survived the trip'},
     'Put the grey pair above next to a navy one and look past the stripes. The curve of the toe and the thin strip of rubber along the side give both pairs the low profile of the original handball shoe.',
@@ -53,7 +53,7 @@ const stories = [
     'The smartest pair in the hall might be the one that pinches. Look instead for the shoes with a worn heel, a crease across the toe and laces that have been threaded back through more than once.',
     {h:'Read the right number'},
     'Look for the UK marking on the label inside a pair they still wear. A single label can carry several different sizes. Note the make and model as well as the number, especially if you are switching between brands.',
-    {photo:'black',product:'black'},
+    {photo:'black'},
     'For the Grey Strata pair at the top of this guide, adidas UK recommends the wearer’s usual size. Only trying the trainers on will tell you whether the toe feels too narrow or the heel slips.',
     {offer:{
       heading:'Could you choose two different sizes?',
@@ -92,7 +92,7 @@ const stories = [
     {h:'A second trip to Paris'},
     'Hooton returned to Paris a few months later to see The Clash. Sitting in on interviews with the band gave him the confidence to start a magazine of his own.',
     'The first issue of <i>The End</i> appeared in September 1981. Its writers followed music, football and the unwritten rules of what to wear, often taking the mickey out of all three.',
-    {photo:'club',product:'club'},
+    {photo:'club'},
     'The modern Liverpool FC edition above takes the guesswork out of one thing at least. The red stripes give the person next to you a fair idea of which team you support.',
     {offer:{
       heading:'Would the Liverpool edition count?',
@@ -106,7 +106,7 @@ const stories = [
    deck:'A bold stripe or a fine check? The differences between two pairs are easier to spot up close.',
    body:[
     'Take the Khaki Three pair below. Stand a few paces back and it is the three bronze stripes that catch the eye. Up close, a much finer grid runs across the fabric between them. It gives the shoe the look of a checked shirt seen under a plain jacket.',
-    {photo:'check',product:'check'},
+    {photo:'check'},
     {h:'A different sort of contrast'},
     'On Shadow Red, the cream stripes stand out against the burgundy from across the room. Look between them and you can pick out a fine, scale-like texture that runs right across the toe.',
     {offer:{
