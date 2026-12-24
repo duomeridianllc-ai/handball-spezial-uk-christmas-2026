@@ -29,5 +29,20 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve(__dirna
    }
    console.log('Intercepted UK product destinations',new Set(opened).size)
    assert.equal(new Set(opened).size,7)
+   const collection="https://www.adidas.co.uk/spezial"
+   await page.goto(url)
+   await Promise.all([page.waitForURL(collection),page.locator(".banner .gift").tap()])
+   assert.equal(page.url(),collection)
+   assert.equal(opened.at(-1),collection)
+   assert.equal(context.pages().length,1)
+   const desktop=await browser.newContext({viewport:{width:1360,height:900}})
+   await desktop.route("https://**/*",route=>route.fulfill({contentType:"text/html",body:"Collection test"}))
+   const wide=await desktop.newPage()
+   wide.setDefaultTimeout(6500)
+   await wide.goto(url)
+   await Promise.all([wide.waitForURL(collection),wide.locator(".banner strong").click()])
+   assert.equal(wide.url(),collection)
+   assert.equal(desktop.pages().length,1)
+   console.log("UK collection confirmed in the same tab on mobile and desktop")
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
