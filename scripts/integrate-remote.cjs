@@ -8,7 +8,7 @@ if (!source) {
   process.exit(2);
 }
 
-const localProductOrigin = process.env.PRODUCT_ORIGIN || "https://handball-spezial-uk-product.vercel.app/";
+const localProductOrigin = process.env.PRODUCT_ORIGIN || "/produto/";
 const sourceHtml = fs.readFileSync(path.resolve(source), "utf8");
 
 function productLink(sku) {
