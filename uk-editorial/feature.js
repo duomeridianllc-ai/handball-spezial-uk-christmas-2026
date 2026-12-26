@@ -41,7 +41,7 @@ function showList(){
    if(only&&!favourites.has(id))continue
    const item=$(r.href)
    const body=item?[...item.children].filter(n=>!n.matches('.next,.back,.byline,#second-film')).map(n=>n.textContent):[]
-   const keywords=item?.querySelector('.offer-note')?'buy one get one free bogof two for one 2 for 1 flash sale samba og 90 45':''
+   const keywords=item?.querySelector('.offer-note')?'buy one get one free bogof two for one 2 for 1 flash sale samba og 95 47.50':''
    const copy=[r.title,r.category,keywords,...body].join(' ').toLocaleLowerCase('en-GB')
    if(query&&!copy.includes(query))continue
    const a=document.createElement('a'), tag=document.createElement('small')
@@ -155,4 +155,13 @@ document.addEventListener('click',e=>{
 })
 addEventListener('popstate',()=>displayPage(true))
 addEventListener('hashchange',()=>displayPage(true))
+if(location.search){
+  for(const a of all('a[href^="/produto/"]')){
+    try{
+      const u=new URL(a.getAttribute('href'),location.href)
+      for(const [k,v] of new URLSearchParams(location.search))if(!u.searchParams.has(k))u.searchParams.set(k,v)
+      a.href=u.pathname+u.search+u.hash
+    }catch{}
+  }
+}
 displayPage()

@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  document.body.hidden = false;
   const newsForm = document.getElementById("newsletter-form");
   const newsEmail = document.getElementById("newsletter-email");
   const newsStatus = document.getElementById("news-status");
@@ -54,7 +55,6 @@ document.addEventListener("DOMContentLoaded", () => {
     popup.scrollTop = 0;
   }
   const grid = $(".image-grid_image-grid__container__r4zA1"),
-    original = [...grid.children],
     expand = key(21),
     menu = key(25),
     label = $("[data-auto-id=color-label]"),
@@ -70,8 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
     maximumFractionDigits: 0,
   }).format;
   const bySku = new Map(vars.map((variant) => [variant.id, variant]));
-  const blue = bySku.get("BD7632");
-  original.forEach((cell, index) => (cell.dataset.media = blue.assets[index]));
+  const defaultSamba = bySku.get("B75806");
 
   const visibleColours = 13;
   const option = $("#colour-option");
@@ -83,18 +82,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const image = item.querySelector("img");
     image.src = variant.thumbnail;
     image.alt = "Colour: " + variant.color;
-    item.classList.toggle("color-variation_selected__steEO", variant === blue);
-    link.setAttribute("aria-current", variant === blue ? "page" : "false");
+    item.classList.toggle("color-variation_selected__steEO", variant === defaultSamba);
+    link.setAttribute("aria-current", variant === defaultSamba ? "page" : "false");
     menu.before(item);
     return link;
   });
   option.remove();
-  price.textContent = pounds(blue.price);
-  let current = blue,
+  price.textContent = pounds(defaultSamba.price);
+  let current = defaultSamba,
     chosen = "",
     basket = [],
     favs = new Set();
   const side = $(".sticky-sidebar_sidebar__Wm3d4"),
+    stickyCart = $("#sticky-cart"),
     heading = $(".product-description_middle-section__rFRfB"),
     proof = $(".social-proof_social-proof__wrapper__v8VJr"),
     gallery = $(".page-content_gallery-area__g0xxv"),
@@ -135,24 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ),
       );
     grid.onscroll();
-  }
-  dots();
-  for (const cell of original) {
-    const video = cell.querySelector("video");
-    if (!video) {
-      cell.querySelector("button").onclick = () =>
-        zoom(cell.querySelector("img"));
-      continue;
-    }
-    video.muted = true;
-    const wrap = video.parentElement.parentElement;
-    const sync = () =>
-      wrap.classList.toggle("video-view_is-playing__FJ_e9", !video.paused);
-    video.onplay = video.onpause = sync;
-    video.onclick = () =>
-      video.paused ? video.play().catch(sync) : video.pause();
-    wrap.querySelectorAll("button").forEach((b) => (b.onclick = video.onclick));
-    video.play().catch(sync);
   }
   function expandGrid(open) {
     grid.style.setProperty(
@@ -209,7 +191,8 @@ document.addEventListener("DOMContentLoaded", () => {
       requestAnimationFrame(() => {
         const rect = swatch.parentElement.getBoundingClientRect();
         const headerBottom = $("#shop-head").getBoundingClientRect().bottom;
-        if (rect.top < Math.max(0, headerBottom) || rect.bottom > innerHeight) {
+        const visibleBottom = stickyCart.getBoundingClientRect().top || innerHeight;
+        if (rect.top < Math.max(0, headerBottom) || rect.bottom > visibleBottom) {
           swatch.parentElement.scrollIntoView({ block: "center", behavior: "instant" });
         }
       });
@@ -245,106 +228,38 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   const detail = key(86).nextElementSibling,
     detailHTML = detail.innerHTML,
-    desc =
-      $("[data-auto-id=description-image] img") ||
-      $("[data-auto-id=description-image]"),
-    descSrc = desc?.src;
+    desc = $("[data-auto-id=description-image]");
   function variantCell(src, n, v) {
-    const isVideo = src.endsWith(".mp4");
     const cell = document.createElement("div");
-    cell.className = original[0].className;
+    cell.className = "image-grid_view-cell-container__HmXgk";
     cell.style.aspectRatio = "1";
-    cell.dataset.media = v.assets[n];
-    const alt =
-      v.name + " – " + v.color + " (" + (n + 1) + "/" + v.images.length + ")";
-    if (!isVideo) {
-      const img = new Image();
-      img.src = src;
-      img.alt = alt;
-      img.className = "variantPhoto";
-      img.tabIndex = 0;
-      img.setAttribute("role", "button");
-      img.onclick = () => zoom(img);
-      img.onkeydown = (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          img.click();
-        }
-      };
-      cell.append(img);
-      return cell;
-    }
-    const ref = original[1].querySelector('[data-auto-id="video-view"]');
-    const wrap = ref.cloneNode(false);
-    wrap.classList.remove("video-view_is-playing__FJ_e9");
-    const stage = ref.querySelector("video").parentElement.cloneNode(false);
-    const video = document.createElement("video");
-    video.muted =
-      video.defaultMuted =
-      video.playsInline =
-      video.loop =
-      video.autoplay =
-        true;
-    video.preload = "auto";
-    video.setAttribute("aria-label", alt);
-    const sync = () => {
-      wrap.classList.toggle("video-view_is-playing__FJ_e9", !video.paused);
-      stage.ariaLabel = video.paused ? "Play video" : "Pause video";
-    };
-    video.onplay = video.onpause = sync;
-    const toggle = () =>
-      video.paused ? video.play().catch(sync) : video.pause();
-    stage.onclick = toggle;
-    stage.style.cursor = "pointer";
-    stage.onkeydown = (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggle();
+    const img = new Image();
+    img.src = src;
+    img.alt = v.name + " – " + v.color + " (" + (n + 1) + "/" + v.images.length + ")";
+    img.className = "variantPhoto";
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.onclick = () => zoom(img);
+    img.onkeydown = (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        img.click();
       }
     };
-    stage.append(video);
-    wrap.append(stage);
-    for (const b of ref.querySelectorAll("button")) {
-      const control = b.cloneNode(true);
-      control.removeAttribute("data-key");
-      control.onclick = toggle;
-      wrap.append(control);
-    }
-    cell.append(wrap);
-    video.src = src;
+    cell.append(img);
     return cell;
   }
-
   function showGallery(v) {
     expandGrid(false);
-    const isBlue = v === blue;
-    grid.querySelectorAll("video").forEach((t) => {
-      t.pause();
-      if (!original.some((c) => c.contains(t))) {
-        t.removeAttribute("src");
-        t.load();
-      }
-    });
-    if (isBlue) {
-      grid.replaceChildren(...original);
-      grid.querySelectorAll("video").forEach((t) => t.play().catch(() => {}));
-    } else {
-      grid.replaceChildren(...v.images.map((src, n) => variantCell(src, n, v)));
-      grid.querySelectorAll("video").forEach((t) => t.play().catch(() => {}));
-    }
-    grid.style.setProperty(
-      "--ig-max-rows",
-      Math.ceil(grid.children.length / 2),
-    );
-    expand.style.display = grid.children.length > 4 ? "" : "none";
+    grid.replaceChildren(...v.images.map((src, n) => variantCell(src, n, v)));
+    grid.style.setProperty("--ig-max-rows", Math.ceil(v.images.length / 2));
+    expand.style.display = v.images.length > 4 ? "" : "none";
     dots();
-    if (!isBlue && v.images.length % 2)
-      grid.lastElementChild.classList.add("oddPhoto");
+    if (v.images.length % 2) grid.lastElementChild.classList.add("oddPhoto");
   }
   function select(v) {
     current = v;
     showGallery(v);
-    const isBlue = v === blue;
     colors.forEach((a) => {
       let active = a.dataset.sku === v.id;
       a.parentElement.classList.toggle(
@@ -357,12 +272,12 @@ document.addEventListener("DOMContentLoaded", () => {
     title.textContent = v.name;
     price.textContent = pounds(v.price);
     document.title =
-      "Product preview | " + v.name + " – " + v.color + " | adidas UK";
+      v.name + " – " + v.color + " | adidas UK";
     detail.innerHTML = detailHTML
-      .replace(blue.color, v.color)
-      .replace("BD7632", v.id);
+      .replace(defaultSamba.color, v.color)
+      .replace("B75806", v.id);
     if (desc) {
-      desc.src = isBlue ? descSrc : v.images[0];
+      desc.src = v.images[0];
       desc.alt = v.name + " – " + v.color;
     }
   }
@@ -432,10 +347,6 @@ document.addEventListener("DOMContentLoaded", () => {
     a.tabIndex = 0;
     a.setAttribute("role", "button");
     a.onclick = (event) => {
-      // UTMify's linker can add attribution parameters to anchor elements
-      // after this page initializes. These swatches are controls, not links;
-      // always cancel any injected/default navigation before changing the
-      // second-pair selection.
       event.preventDefault();
       if (!v) return;
       chooseGift(v);
@@ -463,9 +374,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }),
   );
 
-  const selectionKey = "handball-spezial:pairs:v2:" + location.pathname;
+  const selectionKey = "samba-og:pairs:v2:" + location.pathname;
   let previewPair = 1;
   function savePairs(hash) {
+    updateStickyCart();
     const selection = {
       first: current.id,
       size: chosen,
@@ -519,9 +431,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const index = euSizes.indexOf(saved?.[field]);
     if (index !== -1) saved[field] = sizes[index].textContent.trim();
   }
-  const linked = bySku.get(location.hash.slice(1));
-  const initial = linked || bySku.get(saved?.first) || blue;
-  if (initial !== blue) select(initial);
+  const aliasSku = {
+    IH3979: "LA2455",
+    IF6513: "JH8798",
+    JI2734: "JR0891",
+    KK2273: "KK2275",
+    HP3941: "B75806",
+  };
+  const hashSku = location.hash.slice(1);
+  const linked = bySku.get(hashSku) || bySku.get(aliasSku[hashSku]);
+  const initial = linked || bySku.get(saved?.first) || defaultSamba;
+  select(initial);
   chooseGift(bySku.get(saved?.second) || null);
   setupColourToggle(menu, colors);
   setupColourToggle(pairMore, pairLinks);
@@ -570,7 +490,7 @@ document.addEventListener("DOMContentLoaded", () => {
       basket.reduce((n, x) => n + x.v.price, 0),
     );
     $("#bag .bag-total").hidden = !count;
-    $("#bag .bag-checkout").disabled = !count;
+    $("#bag .bag-checkout").disabled = true;
     $("#bag-discount").hidden = !count;
     $("#bag-savings").textContent = pounds(
       basket.reduce((sum, item) => sum + item.gift.price, 0),
@@ -651,231 +571,6 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   $("#bag .bag-head button").onclick = closeBag;
 
-  const KANGO_PUBLIC_KEY =
-    "kgo_pub_-VVJ5fgGp3PfASMw63nLpow9odfoql9wWmGb14BArKc";
-  const KANGO_API = "https://checkout.kangocheckout.com/api/v1/vitrine/";
-  const KANGO_PRODUCT_IDS = Object.freeze({
-    BD7632: "92c12a77-6f21-4c99-a64c-7ab29b7c01ad",
-    BD7633: "ff802090-1d78-43e9-b2ec-50819eed91fe",
-    DB3021: "54d58c6f-fbc1-485c-89e3-89d3ef0eccce",
-    IF7086: "279d849a-8ae4-4cce-bffc-78d993460f60",
-    IF7087: "0495fc3b-a5c3-4370-aab1-85cbc9154375",
-    IH6592: "f5649c25-ebcf-49ce-840f-6e6f42e3c36f",
-    IH9762: "838b80c1-ba0c-47af-8154-1e11da54222b",
-    JP5356: "7015cdd2-9fa3-4364-a86e-491c7c405959",
-    JR2121: "bcd9b3a7-8827-471a-b9be-5e7183f31632",
-    KI2970: "08341b62-edd5-4cb6-a811-f6dd85e78180",
-    KI2971: "0f6e5c09-1494-4bae-a9d9-ec45b0e68688",
-    KI5241: "81117b73-00e9-4efb-8069-12f997ae0b4f",
-    KI5243: "b14ab6e6-9c86-48b2-8349-dcbc6064844d",
-    KI8685: "eef64a03-5e4d-430b-bb56-95c7216e21d8",
-    KI8686: "74ff9982-14c0-46c2-b71a-721381c8831d",
-    KJ2401: "baf812f2-a1d8-44f0-b3f7-0be3e4bda2d1",
-    KJ9884: "df849ffa-89f2-4a1e-9da0-55377e7ffecf",
-    KJ9959: "a07e7499-ea46-4f39-a084-3c72c926d5a6",
-    KJ9961: "ad4c0080-d015-4b74-9216-54cc530bc91f",
-    KJ9964: "16d40f1b-fe1e-44e4-8844-eed309bf3eb5",
-    KJ9974: "68a2d6f6-efdb-40a6-9310-9bfb213538f9",
-    KK1146: "72179c9f-eab6-44d6-bb42-3ce48ad0d44a",
-    KK2692: "75c53932-73a3-4749-94e3-dd7763b8632c",
-    KK3015: "c02ef31c-fefb-4837-b893-001eb6a19549",
-    KK3017: "c0382bed-6a22-4959-85bf-5905be9fcb0c",
-    KK3023: "1e28fde2-af22-4f70-b92d-d0daa0a68809",
-    KK3033: "137bdacb-8326-48c4-bfad-95f8bdfd9144",
-    KK4867: "9d5025c4-82da-4990-93cf-383173eab8d4",
-    KZ6703: "bdbb9cd8-7c56-437a-ad77-9def5e1075ee",
-    KZ6704: "952b8d98-bfc4-4043-bd17-16cd378daa04",
-    KZ6705: "9b46ae0f-a1af-41e0-af74-f83d7a1e10e7",
-    KZ6712: "710e5e98-e088-4dbc-a09c-f4133044138b",
-    KZ7621: "9b98c88e-af7b-475f-b5e8-cab463119e8e",
-  });
-  const KANGO_UK_TO_EU = Object.freeze({
-    "3": "36",
-    "3.5": "36⅔",
-    "4": "37⅓",
-    "4.5": "38",
-    "5": "38⅔",
-    "5.5": "39⅓",
-    "6": "40",
-    "6.5": "40⅔",
-    "7": "41⅓",
-    "7.5": "42",
-    "8": "42⅔",
-    "8.5": "43⅓",
-    "9": "44",
-    "9.5": "44⅔",
-    "10": "45⅓",
-    "10.5": "46",
-    "11": "46⅔",
-    "11.5": "47⅓",
-    "12": "48",
-    "12.5": "48⅔",
-    "13": "49⅓",
-    "13.5": "50",
-  });
-  const kangoAttributionKeys = [
-    "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term",
-    "utm_id", "src", "sck", "xcod", "fbclid", "gclid", "gbraid", "wbraid",
-    "ttclid", "tblci", "tbclid", "msclkid",
-  ];
-  const kangoAttributionStorageKey = "kango-campaign-attributes-v1";
-  function kangoCampaignAttributes() {
-    const incoming = {};
-    try {
-      const params = new URLSearchParams(window.location.search);
-      for (const key of kangoAttributionKeys) {
-        const value = params.get(key);
-        if (value) incoming[key] = value;
-      }
-    } catch {}
-    let attributes = {};
-    try {
-      attributes = JSON.parse(
-        sessionStorage.getItem(kangoAttributionStorageKey) || "{}",
-      );
-    } catch {}
-    if (Object.keys(incoming).length) {
-      attributes = incoming;
-      try {
-        sessionStorage.setItem(
-          kangoAttributionStorageKey,
-          JSON.stringify(attributes),
-        );
-      } catch {}
-    }
-    try {
-      const fbp = document.cookie
-        .split("; ")
-        .find((value) => value.startsWith("_fbp="));
-      if (fbp) {
-        const value = decodeURIComponent(fbp.slice(5));
-        if (value) attributes.fbp = value;
-      }
-    } catch {}
-    return attributes;
-  }
-  const kangoSize = (value) =>
-    String(value)
-      .replaceAll("½", "1/2")
-      .replaceAll("⅓", "1/3")
-      .replaceAll("⅔", "2/3")
-      .replace(/\s/g, "");
-  const kangoProductsCacheKey = "kango-products-cache-v1";
-  const kangoProductsCacheTtl = 5 * 60 * 1000;
-  let kangoProductsPromise;
-  async function kangoProducts() {
-    try {
-      const cached = JSON.parse(
-        localStorage.getItem(kangoProductsCacheKey) || "null",
-      );
-      if (
-        cached &&
-        Date.now() - cached.at < kangoProductsCacheTtl &&
-        Array.isArray(cached.products)
-      )
-        return cached.products;
-    } catch {}
-    if (kangoProductsPromise) return kangoProductsPromise;
-    kangoProductsPromise = (async () => {
-      const allProducts = [];
-      let page = 1;
-      while (page) {
-        const query = new URLSearchParams({
-          pais: "GB",
-          porPagina: "50",
-          pagina: String(page),
-          chave: KANGO_PUBLIC_KEY,
-        });
-        const response = await fetch(KANGO_API + "produtos?" + query, {
-          credentials: "omit",
-          referrerPolicy: "no-referrer",
-        });
-        const data = await response.json();
-        if (!response.ok)
-          throw Error(
-            data.error?.message || "Kango could not load the product catalogue.",
-          );
-        allProducts.push(...(data.produtos || []));
-        page = data.proxima;
-      }
-      const products = allProducts.filter((product) =>
-        Object.values(KANGO_PRODUCT_IDS).includes(product.id),
-      );
-      try {
-        localStorage.setItem(
-          kangoProductsCacheKey,
-          JSON.stringify({ at: Date.now(), products }),
-        );
-      } catch {}
-      return products;
-    })();
-    try {
-      return await kangoProductsPromise;
-    } finally {
-      kangoProductsPromise = null;
-    }
-  }
-  function kangoMatch(products, shoe, ukSize) {
-    const productId = KANGO_PRODUCT_IDS[shoe.id];
-    const product = products.find((item) => item.id === productId);
-    if (!productId || !product)
-      throw Error("This colour is not currently available in Kango.");
-    const euSize = KANGO_UK_TO_EU[String(ukSize)] || String(ukSize);
-    const variant = product.variantes?.find(
-      (item) => kangoSize(item.titulo) === kangoSize(euSize),
-    );
-    if (!variant)
-      throw Error("This size is not currently available in Kango.");
-    return { productId: product.id, variantId: variant.id, quantidade: 1 };
-  }
-  $("#bag .bag-checkout").onclick = async () => {
-    const button = $("#bag .bag-checkout");
-    if (button.disabled) return;
-    button.disabled = true;
-    try {
-      const products = await kangoProducts();
-      const items = [];
-      for (const entry of basket) {
-        items.push(kangoMatch(products, entry.v, entry.size));
-        items.push(kangoMatch(products, entry.gift, entry.giftSize));
-      }
-      const grouped = new Map();
-      for (const item of items) {
-        const key = item.productId + "/" + item.variantId;
-        const previous = grouped.get(key);
-        if (previous) previous.quantidade += 1;
-        else grouped.set(key, { ...item });
-      }
-      const response = await fetch(KANGO_API + "carrinhos", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Kango-Key": KANGO_PUBLIC_KEY,
-        },
-        credentials: "omit",
-        body: JSON.stringify({
-          itens: [...grouped.values()],
-          pais: "GB",
-          idioma: "en",
-          carrinhoDoSite: crypto.randomUUID().replaceAll("-", ""),
-          atributos: {
-            ...kangoCampaignAttributes(),
-            kampagne: "weihnachten-2026",
-          },
-        }),
-      });
-      const data = await response.json();
-      if (!response.ok)
-        throw Error(data.error?.message || "Kango could not create the cart.");
-      if (!data.checkoutUrl || new URL(data.checkoutUrl).protocol !== "https:")
-        throw Error("Kango did not return a valid checkout URL.");
-      window.location.assign(data.checkoutUrl);
-    } catch (error) {
-      button.disabled = false;
-      show("Checkout unavailable", "<p></p>");
-      inside.querySelector("p").textContent = error.message;
-    }
-  };
   for (const link of [bagIcon, bagFooter]) {
     link.setAttribute("aria-haspopup", "dialog");
     link.setAttribute("aria-controls", "bag");
@@ -919,6 +614,53 @@ document.addEventListener("DOMContentLoaded", () => {
     basket.unshift({ v: current, size: chosen, gift, giftSize });
     openBag();
   });
+
+  // Use the same selectors and bag action as the in-page button.
+  function updateStickyCart() {
+    const text = !chosen ? "Select size" : !gift ? "Select colour" :
+      !giftSize ? "Select size" : "Add to bag";
+    stickyCart.firstElementChild.textContent = text;
+    stickyCart.setAttribute("aria-controls", !chosen ? "size-selector-sizes-container" :
+      !gift ? "second-pair" : !giftSize ? "gift-size-selector-sizes-container" : "bag");
+  }
+  stickyCart.onclick = () => {
+    if (chosen && gift && giftSize) {
+      key(53).click();
+      return;
+    }
+    const [section, control] = !chosen ? [firstSizes, sizes[0]] :
+      !gift ? [secondColors, pairLinks[0]] : [secondSizes, pairButtons[0]];
+    control.focus({ preventScroll: true });
+    section.scrollIntoView({
+      block: "center",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  };
+  function alignStickyCart() {
+    if (mobile.matches) return;
+    const { left, width } = firstSizes.getBoundingClientRect();
+    stickyCart.style.setProperty("--cart-left", left + "px");
+    stickyCart.style.setProperty("--cart-width", width + "px");
+  }
+  updateStickyCart();
+  alignStickyCart();
+  new ResizeObserver(alignStickyCart).observe(firstSizes);
+  window.addEventListener("resize", alignStickyCart);
+  const description = $("#navigation-target-description").closest("section");
+  const header = $("#shop-head");
+  function syncStickyCartVisibility() {
+    const visibleTop = Math.max(0, header.getBoundingClientRect().bottom);
+    const hidden = description.getBoundingClientRect().bottom > visibleTop;
+    if (stickyCart.hidden !== hidden) stickyCart.hidden = hidden;
+  }
+  syncStickyCartVisibility();
+  window.addEventListener("scroll", syncStickyCartVisibility, { passive: true });
+  window.addEventListener("resize", syncStickyCartVisibility);
+  const layoutObserver = new ResizeObserver(syncStickyCartVisibility);
+  layoutObserver.observe(description);
+  layoutObserver.observe($("#main-content"));
+  layoutObserver.observe(header);
+
   all("[data-auto-id^=wishlist-button]").forEach(
     (a) =>
       (a.onclick = (e) => {
@@ -982,9 +724,5 @@ document.addEventListener("DOMContentLoaded", () => {
         b.classList.toggle("localFav");
       }),
   );
-  for (let n = 63; n <= 83; n++)
-    on(n, () => {
-      if ((n - 63) % 3 === 2) external(current.url);
-      else key(n).classList.toggle("localFav");
-    });
+
 });

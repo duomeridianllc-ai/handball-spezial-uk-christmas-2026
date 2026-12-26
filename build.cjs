@@ -48,9 +48,11 @@ const flag='<svg viewBox="0 0 18 22" aria-hidden="true"><path d="M2 2h14v18l-7-5
 const play='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l13 8-13 8z"/></svg>'
 const ext=''
 const by=id=>stories.find(s=>s.id===id)
+const productOrigin = '/produto/'
+const productUrl = sku => productOrigin + '#' + sku
 function dest(key) {
   const label=media[key].name
-  return `<a class="destination shop-action" href="${media[key].page}"${ext}><span>See ${label} in the UK 2-for-1 flash sale</span>${externalArrow}</a>`
+  return `<a class="destination shop-action" href="${productUrl(media[key].id)}"${ext}><span>See ${label} in the UK 2-for-1 flash sale</span>${externalArrow}</a>`
 }
 function photo(key,hero=false){
  const [alt,,position]=images[key]
@@ -74,9 +76,9 @@ function card(s,kind='',pic=true,desc=true){
 }
 const back='<a href="#top" class="back">'+arrow+' UK Year-End Edition</a>'
 // Worked example for the UK 2-for-1 Samba OG flash sale.
-const examplePrice=90
+const examplePrice=95
 const totals=[['Full price (2 pairs)',examplePrice*2],['UK flash sale (2 for 1)',examplePrice]]
-const chart='<figure class="chart"><h3>Full price vs the UK 2-for-1 flash sale</h3>'+totals.map(([label,n])=>'<div class="bar"><span>'+label+'</span><div><i style="width:'+100*n/totals[0][1]+'%"></i></div><b>£'+n+'</b></div>').join('')+'<figcaption>At £'+examplePrice+' a pair, two pairs cost £'+examplePrice*2+' at full price or £126 at 30% off. Online 2-for-1 drops two pairs to £'+examplePrice+' (£'+examplePrice/2+' each).</figcaption></figure>'
+const chart='<figure class="chart"><h3>Full price vs the UK 2-for-1 flash sale</h3>'+totals.map(([label,n])=>'<div class="bar"><span>'+label+'</span><div><i style="width:'+100*n/totals[0][1]+'%"></i></div><b>£'+n+'</b></div>').join('')+'<figcaption>At £'+examplePrice+' a pair, two pairs cost £'+examplePrice*2+' at full price or £133 at 30% off. Online 2-for-1 drops two pairs to £'+examplePrice+' (£47.50 each).</figcaption></figure>'
 const offerDates='<time datetime="2026-12-25">25</time>–<time datetime="2026-12-31">31 December 2026</time>'
 function offerNote({heading,text,question,answer}){
  return `<aside class="offer-note" aria-label="Adidas UK Website Flash Sale">
@@ -84,7 +86,7 @@ function offerNote({heading,text,question,answer}){
   <p class="offer-status">Valid strictly for UK online orders between <span>${offerDates}</span>. Not available in high-street stores.</p>
   <h2>${heading}</h2>
   <p>${text}</p>
-  <a class="destination shop-action offer-cta" href="${sources.range[1]}"><span>Check live UK sizes in the flash sale</span>${externalArrow}</a>
+  <a class="destination shop-action offer-cta" href="${productUrl('B75806')}"><span>Check live UK sizes in the flash sale</span>${externalArrow}</a>
   <details>
    <summary>${question}</summary>
    <p>${answer}</p>
@@ -94,13 +96,13 @@ function offerNote({heading,text,question,answer}){
 const part=b=>typeof b==='string'?'<p>'+b+'</p>':b.h?'<h2>'+b.h+'</h2>':b.chart?chart:b.offer?offerNote(b.offer):frame(b.photo)
 function article(s){
  const next=by(s.next)
- const endCta='<a class="destination shop-action offer-cta" href="'+media[s.image].page+'"><span>Go straight to the UK flash sale product page</span>'+externalArrow+'</a>'
+ const endCta='<a class="destination shop-action offer-cta" href="'+productUrl(media[s.image].id)+'"><span>Go straight to the UK flash sale product page</span>'+externalArrow+'</a>'
  return '<article id="'+s.id+'" class="page read" hidden>'+back+'<div class="kicker">'+s.section+'</div><h1>'+s.title+'</h1><div class="byline"><span>Year-End 2026 <i></i> '+readTime(s)+'</span><button type="button" class="save" aria-pressed="false" data-save="'+s.id+'">'+flag+'<span>Save</span></button></div>'+frame(s.image)+'<p class="standfirst">'+s.deck+'</p>'+s.body.map(part).join('')+endCta+'<div class="next"><span>Read next</span>'+card(next,'related',true,false)+'</div></article>'
 }
 const font=(file,family)=>'@font-face{font-family:'+family+';font-weight:200 900;font-display:swap;src:url(data:font/woff2;base64,'+bytes('fonts/'+file+'.woff2').toString('base64')+') format("woff2")}'
 const insert = {
  css:font('source-serif-4','Editorial')+font('source-sans-3','Interface')+read('feature.css')+'\n'+read('reader.css'),
- masthead:read('masthead.svg'), offerDates, collectionUrl:sources.range[1],
+ masthead:read('masthead.svg'), offerDates, collectionUrl:productUrl('B75806'),
  arrow,externalArrow,back,assets:JSON.stringify(assets),script:read('feature.js'),
  lead:card(by('story'),'lead'),
  side:card(by('details'),'first')+card(by('business'),'brief',false)+card(filmIndex[0],'tiny',false,false),
