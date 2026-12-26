@@ -1,0 +1,46 @@
+{
+  "storefront": {
+    "sourcePage": "https://www.trebbi.co/portfolio",
+    "asset": "https://www.trebbi.co/images/portfolio/adidas/1920_1080_crop_425_oxford_street5680__1920_x_1080_ovgar2aaqq.jpg",
+    "file": "adidas-LDN-Oxford-Street.jpg",
+    "alt": "The illuminated adidas LDN shopfront at 425 Oxford Street in London, framed by trees at night",
+    "position": "50% 50%"
+  },
+  "matchday": {
+    "sourcePage": "https://news.adidas.com/football/we-gave-the-world-a-samba--a-legendary-shoe-with-a-rich-history/s/0d6c1bc5-ade8-4066-bfaf-689ab0fa79ed",
+    "asset": "https://preview.thenewsmarket.com/Previews/ADID/StillAssets/960x540/667318.jpg",
+    "file": "B75806-skate.jpg",
+    "alt": "A skater in blue jeans wearing white Sambas with three black stripes on a city pavement",
+    "position": "50% 50%"
+  },
+  "styleRed": {
+    "sourcePage": "https://www.adidas.com/us/blog/how-to-style-the-adidas-samba-5-outfits-and-ideas",
+    "asset": "https://brand.assets.adidas.com/image/upload/w_1800,q_90/v1746471695/edi_ss25_howtostylesamba_blogimage_01_ac17b826dc.jpg",
+    "file": "samba-street-red.jpg",
+    "alt": "Red Sambas worn with blue and white track trousers in a lift",
+    "position": "100% 68%"
+  },
+  "styleGreen": {
+    "sourcePage": "https://www.adidas.com/us/blog/how-to-style-the-adidas-samba-5-outfits-and-ideas",
+    "asset": "https://brand.assets.adidas.com/image/upload/w_1800,q_90/v1746471863/edi_ss25_howtostylesamba_blogimage_04_d5be3025ad.jpg",
+    "file": "samba-denim-green.jpg",
+    "alt": "A pair of bright green Sambas with yellow stripes under faded jeans",
+    "position": "100% 74%"
+  },
+  "styleBrown": {
+    "sourcePage": "https://www.adidas.jp/lookbook/26582228",
+    "asset": "https://images.wear2.jp/coordinate_sub_image/bBiQeXPp/F2rc80GF/1777359445.jpg",
+    "file": "IH9166-on-foot.jpg",
+    "alt": "A person in white socks wearing dark brown Sambas with pale pink stripes on a stone floor",
+    "position": "50% 63%"
+  },
+  "galleryWhite": {
+    "sourcePage": "https://www.adidas.jp/lookbook/26482217",
+    "asset": "https://images.wear2.jp/coordinate_sub_image/V7iJlVE7/OyC4Ra5f/1775622557.jpg",
+    "file": "B75806-socks.jpg",
+    "alt": "White and black Samba OG trainers with ribbed socks and dark shorts against a brick wall",
+    "position": "50% 100%",
+    "productKey": "stands",
+    "caption": "The white Samba OG (B75806) with ribbed socks and dark shorts."
+  }
+}

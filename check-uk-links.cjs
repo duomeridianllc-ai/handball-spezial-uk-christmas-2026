@@ -1,14 +1,12 @@
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const expected={
-  story:['LB8150','KZ6705'],details:['KZ6705','DB3021'],business:['LB8144'],
-  terraces:['LB8143','KI5241'],colour:['KI8686','KI2970'],care:['KZ6705'],
-  pictures:['LB1308','LB8143','LB8150','LB8144','KZ7621'],films:['KZ7621','BD7633']
+  story:['B75806','KK2273'],details:['KK2273','IH4882'],business:['JI2734'],
+  terraces:['B75807','LA2431'],colour:['IH3979','JI3185'],care:['ID1481'],
+  pictures:['HP3941','B75807','B75806','JI2734','IF6513'],films:['IF6513','IH3979']
 }
 function productURL(sku){
-  const club=sku==='KI5241'?'liverpool-fc-':sku==='LB1308'?'arsenal-fc-':''
-  const licensed=sku.startsWith('LB')?'-licensed':''
-  return `https://www.adidas.co.uk/${club}handball-spezial${licensed}-shoes/${sku}.html`
+  return 'https://www.adidas.co.uk/samba-og-shoes/'+sku+'.html'
 }
 const url=require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'jornal/index.html')).href
 ;(async()=>{
@@ -35,17 +33,17 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve(__dirna
        const rect=a.getBoundingClientRect()
        return rect.height>=48&&rect.width>=a.parentElement.clientWidth-1&&rect.left>=0&&rect.right<=innerWidth
      }))
-     const [pop]=await Promise.all([page.waitForEvent('popup'),link.tap()])
-     await pop.waitForLoadState()
-     assert.equal(pop.url(),dest)
+     const previous=page.url()
+     await Promise.all([page.waitForURL(dest),link.tap()])
+     assert.equal(page.url(),dest)
      assert.equal(opened.at(-1),dest)
-     assert.equal(await pop.evaluate(()=>window.opener===null),true)
-     await pop.close()
+     assert.equal(context.pages().length,1)
+     await page.goto(previous)
    }
    assert.equal(opened.length,17)
    assert.equal(new Set(opened).size,11)
    console.log('Tested 17 links to 11 distinct UK product pages')
-   const collection="https://www.adidas.co.uk/spezial"
+   const collection="https://www.adidas.co.uk/samba"
    for(const selector of ['.banner .shop-action','.collection-link']){
      await page.goto(url)
      const link=page.locator(selector)

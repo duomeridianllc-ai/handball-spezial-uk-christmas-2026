@@ -1,50 +1,63 @@
 {
   "stands": {
-    "id": "LB8150",
-    "name": "Night Indigo",
-    "page": "https://www.adidas.co.uk/handball-spezial-licensed-shoes/LB8150.html",
-    "source": "https://assets.adidas.com/images/w_1400,q_90/93dee39bb7674cceb32db444f0fa6088_9366/handball-spz-uk-lb8150-02.jpg",
-    "file": "LB8150-editorial.jpg",
-    "num": "02"
+    "id": "B75806",
+    "name": "Cloud White / Core Black",
+    "colour": "Cloud White / Core Black / Clear Granite",
+    "page": "https://www.adidas.co.uk/samba-og-shoes/B75806.html",
+    "source": "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/3bbecbdf584e40398446a8bf0117cf62_9366/Samba_OG_Shoes_White_B75806_01_00_standard.jpg",
+    "file": "B75806-green-socks.jpg",
+    "sourcePage": "https://www.adidas.jp/lookbook/26502626",
+    "asset": "https://images.wear2.jp/coordinate_sub_image/MniLXxwv/NzxasfAR/1776307018.jpg"
   },
   "turnstile": {
-    "id": "LB8143",
-    "name": "EQT Green",
-    "page": "https://www.adidas.co.uk/handball-spezial-licensed-shoes/LB8143.html",
-    "source": "https://assets.adidas.com/images/w_1400,q_90/d02c87c933a747e5b5627928e6a3ae2a_9366/handball-spz-uk-lb8143-02.jpg",
-    "file": "LB8143-editorial.jpg",
-    "num": "02"
+    "id": "B75807",
+    "name": "Core Black",
+    "colour": "Core Black / Cloud White / Gum5",
+    "page": "https://www.adidas.co.uk/samba-og-shoes/B75807.html",
+    "source": "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/4c70105150234ac4b948a8bf01187e0c_9366/Samba_OG_Shoes_Black_B75807_01_standard.jpg",
+    "url": "https://assets.adidas.com/images/w_1400,q_90/4c70105150234ac4b948a8bf01187e0c_9366/Samba_OG_Shoes_Black_B75807_01_standard.jpg",
+    "file": "B75807-UK.jpg",
+    "campaignSource": "https://brand.assets.adidas.com/image/upload/f_auto%2Cq_auto%3Abest%2Cfl_lossy/global_football_is_the_muse_originals_ss26_launch_plp_samba_banner_snippet_d_11c0288ba4.jpg",
+    "campaignUrl": "https://brand.assets.adidas.com/image/upload/w_1600,q_90/global_football_is_the_muse_originals_ss26_launch_plp_samba_banner_snippet_d_11c0288ba4.jpg",
+    "campaignPage": "https://www.adidas.co.uk/samba"
   },
   "street": {
-    "id": "LB8144",
-    "name": "Core Black and red",
-    "page": "https://www.adidas.co.uk/handball-spezial-licensed-shoes/LB8144.html",
-    "source": "https://assets.adidas.com/images/w_1400,q_90/dcdae7b0f36140a0ba1f12f3ff8fcbd3_9366/handball-spz-uk-lb8144-02.jpg",
-    "file": "LB8144-editorial.jpg",
-    "num": "02"
-  },
-  "steps": {
-    "id": "KZ7621",
-    "name": "Magic Lime",
-    "page": "https://www.adidas.co.uk/handball-spezial-shoes/KZ7621.html",
-    "source": "https://assets.adidas.com/images/w_1400,q_90/6b16033634d742bda5212c917533ed61_9366/handball-spz-uk-kz7621-03.jpg",
-    "file": "KZ7621-editorial.jpg",
-    "num": "03"
-  },
-  "laces": {
-    "id": "KZ6705",
-    "name": "Grey Strata",
-    "page": "https://www.adidas.co.uk/handball-spezial-shoes/KZ6705.html",
-    "source": "https://assets.adidas.com/images/w_1400,q_90/0f88c4a362c34d69b4bed1485d3c339a_9366/handball-spz-uk-kz6705-03.jpg",
-    "file": "KZ6705-editorial.jpg",
-    "num": "03"
+    "id": "JI2734",
+    "name": "Leopard Print",
+    "colour": "Brown",
+    "page": "https://www.adidas.co.uk/samba-og-shoes/JI2734.html",
+    "source": "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/2b4aae1dcee04c3d8ad2b080ad5675fb_9366/Samba_OG_Shoes_Brown_JI2734_01_standard.jpg",
+    "sourcePage": "https://www.adidas.jp/lookbook/25816953",
+    "asset": "https://images.wear2.jp/coordinate_sub_image/MniLXxwv/qRsynrbF/1759391812.jpg",
+    "file": "JI2734-on-foot.jpg"
   },
   "fence": {
-    "id": "LB1308",
-    "name": "Off White",
-    "page": "https://www.adidas.co.uk/arsenal-fc-handball-spezial-licensed-shoes/LB1308.html",
-    "source": "https://assets.adidas.com/images/w_1400,q_90/8df5ca2369c741ae89b6eab885ad71d2_9366/handball-spz-uk-lb1308-02.jpg",
-    "file": "LB1308-editorial.jpg",
-    "num": "02"
+    "id": "HP3941",
+    "name": "Cloud White / Clear Pink",
+    "colour": "Cloud White / Clear Pink / Gum",
+    "page": "https://www.adidas.co.uk/samba-og-shoes/HP3941.html",
+    "source": "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/6140954d8dcb4fbf88796715ae80ece6_9366/SAMBA_OG_SHOES_White_HP3941_04_standard.jpg",
+    "url": "https://assets.adidas.com/images/w_1400,q_90/6140954d8dcb4fbf88796715ae80ece6_9366/SAMBA_OG_SHOES_White_HP3941_04_standard.jpg",
+    "file": "HP3941-04.jpg"
+  },
+  "steps": {
+    "id": "IF6513",
+    "name": "Cloud White / Solar Red",
+    "colour": "Cloud White / Solar Red / Off White",
+    "page": "https://www.adidas.co.uk/samba-og-shoes/IF6513.html",
+    "source": "https://assets.adidas.com/videos/w_500%2Cf_auto%2Cq_auto/87c76134c30341cb87bb9f24e6b12586_d98c/Samba_OG_Shoes_White_IF6513_video.jpg",
+    "url": "https://assets.adidas.com/videos/w_1920,q_88/87c76134c30341cb87bb9f24e6b12586_d98c/Samba_OG_Shoes_White_IF6513_video.mp4",
+    "file": "IF6513-still.jpg",
+    "at": 3.6
+  },
+  "laces": {
+    "id": "ID1481",
+    "name": "Brown / Putty Grey",
+    "colour": "Brown / Putty Grey / Gold Metallic",
+    "page": "https://www.adidas.co.uk/samba-og-shoes/ID1481.html",
+    "source": "https://assets.adidas.com/videos/w_500%2Cf_auto%2Cq_auto/8f4d975890c742d0abc1614e394e645c_d98c/Samba_OG_Shoes_Brown_ID1481_video.jpg",
+    "url": "https://assets.adidas.com/videos/w_1920,q_88/8f4d975890c742d0abc1614e394e645c_d98c/Samba_OG_Shoes_Brown_ID1481_video.mp4",
+    "file": "ID1481-still.jpg",
+    "at": 4.08
   }
 }

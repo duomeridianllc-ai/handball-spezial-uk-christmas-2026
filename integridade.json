@@ -1,0 +1,128 @@
+[
+  {
+    "path": "jornal/index.html",
+    "sha256": "E424BB98AD6AF4B6BBFFE0A218E151902592BD05725401C911EDAC5C40032C6E",
+    "bytes": 8288265,
+    "imported": "2026-12-26T03:21:19.4524822Z"
+  },
+  {
+    "path": "uk-editorial/masthead.svg",
+    "sha256": "DAAAB58A3AB8700DF3EF0EDB4C6AF9346CA52D104F38CF955A358E4DBB6BE88F",
+    "bytes": 4733,
+    "imported": "2026-12-24T13:16:14.7120227Z"
+  },
+  {
+    "path": "uk-editorial/media/adidas-LDN-Oxford-Street.jpg",
+    "sha256": "9659F31DF4EBEB6363B7B6D6451A8589AD6B8FCC594228C16B862B5335E896A9",
+    "bytes": 758317,
+    "imported": "2026-12-26T02:07:37.1488450Z"
+  },
+  {
+    "path": "uk-editorial/media/B75806-green-socks.jpg",
+    "sha256": "BBA616BC2E13BD365B2D4D4841356852F7FB226E8AB522942B0F63A6A9865E3E",
+    "bytes": 98573,
+    "imported": "2026-12-26T01:34:45.1618728Z"
+  },
+  {
+    "path": "uk-editorial/media/B75806-skate.jpg",
+    "sha256": "A71D9A8F427C080A83BB9DA27233579EBA184E8C72E3219A04C52A274C579CBD",
+    "bytes": 89644,
+    "imported": "2026-12-26T01:33:05.0986405Z"
+  },
+  {
+    "path": "uk-editorial/media/B75806-socks.jpg",
+    "sha256": "A008587C18F9A75B3C9CC53DE34033B54A0D7FCC1DF05998CB0E35467127921A",
+    "bytes": 196520,
+    "imported": "2026-12-26T01:37:16.3658382Z"
+  },
+  {
+    "path": "uk-editorial/media/B75807-UK.jpg",
+    "sha256": "3FBD96447F4F664F7019AE91511FF086D3C321B188EE98587ED1495EC91587C1",
+    "bytes": 409172,
+    "imported": "2026-12-26T01:22:45.8358779Z"
+  },
+  {
+    "path": "uk-editorial/media/HP3941-04.jpg",
+    "sha256": "44D57F879AA1BE9CC3513FDD4696D6EFFD96D5991EB796B5ABCD1C3AB7E36579",
+    "bytes": 124244,
+    "imported": "2026-12-26T01:19:04.8656331Z"
+  },
+  {
+    "path": "uk-editorial/media/ID1481-still.jpg",
+    "sha256": "296F6BB719CE24E4A5BB457DF7B7C94A47BC32D93E1D65AEDC434957159CB39F",
+    "bytes": 210609,
+    "imported": "2026-12-26T01:23:24.7873154Z"
+  },
+  {
+    "path": "uk-editorial/media/IF6513-1.mp4",
+    "sha256": "8CF8B37A6132BA3022E442B58D794298E0699E5AE3B767D68C390A543BA08139",
+    "bytes": 740399,
+    "imported": "2026-12-26T01:20:48.5128750Z"
+  },
+  {
+    "path": "uk-editorial/media/IF6513-still.jpg",
+    "sha256": "1CD4DBB19754C45BCCAD6ACA8646B141617D8AA9F71A6A6AF10BDF3D18C01525",
+    "bytes": 245679,
+    "imported": "2026-12-26T01:23:24.3572530Z"
+  },
+  {
+    "path": "uk-editorial/media/IH3979-01.jpg",
+    "sha256": "46B9E9D04956D2435EC01914E38EB055CB84BCFCCCF15188F61DFF05C74CA62B",
+    "bytes": 124074,
+    "imported": "2026-12-26T01:19:04.2462436Z"
+  },
+  {
+    "path": "uk-editorial/media/IH3979.mp4",
+    "sha256": "9FDFE293CE9F9FCF318E60DC8DAB9EA00460CC0E3FE9B06D10B03F6F09C0E135",
+    "bytes": 730857,
+    "imported": "2026-12-26T01:18:06.4533589Z"
+  },
+  {
+    "path": "uk-editorial/media/IH4882-03.jpg",
+    "sha256": "6F21EEBE61D295E21D2CE61180C9B2546E314206172C4B06F95315B392E3A239",
+    "bytes": 114927,
+    "imported": "2026-12-26T01:19:05.0145130Z"
+  },
+  {
+    "path": "uk-editorial/media/IH9166-on-foot.jpg",
+    "sha256": "3FB2FBB2FAB0815010D87855B4C60B196BDB3CCBD4E411E7B4171FCED81722E9",
+    "bytes": 249720,
+    "imported": "2026-12-26T01:34:48.3740780Z"
+  },
+  {
+    "path": "uk-editorial/media/JI2734-on-foot.jpg",
+    "sha256": "065DB905AC99E9260E6C71E91F099D6A5CB56B44860F049AECC238531D86BB63",
+    "bytes": 175589,
+    "imported": "2026-12-26T01:37:14.2858254Z"
+  },
+  {
+    "path": "uk-editorial/media/JI3185-01.jpg",
+    "sha256": "6D3AACB37D8F36AD2399F0CD61EE0F41BC8347DAC3DAECB3BF279372F796954F",
+    "bytes": 120854,
+    "imported": "2026-12-26T01:19:04.1309640Z"
+  },
+  {
+    "path": "uk-editorial/media/KK2273-03.jpg",
+    "sha256": "265599FB5E1A2B0E0D47EE46844554CC36D0130E3207CD9A1403872A30526D97",
+    "bytes": 191115,
+    "imported": "2026-12-26T01:19:05.7442737Z"
+  },
+  {
+    "path": "uk-editorial/media/LA2431-01.jpg",
+    "sha256": "79F44CCB2EE6F5D41F5C54F4CB37F17AAD486C720BDE57DC224355E1106B16D1",
+    "bytes": 123764,
+    "imported": "2026-12-26T01:19:06.8365521Z"
+  },
+  {
+    "path": "uk-editorial/media/samba-denim-green.jpg",
+    "sha256": "AAB1602DD10C2922080A353A90C63616501976355843150439A1A5A45ABB9DF0",
+    "bytes": 710219,
+    "imported": "2026-12-26T01:37:57.5481007Z"
+  },
+  {
+    "path": "uk-editorial/media/samba-street-red.jpg",
+    "sha256": "CF7DB64B77B3A304B53043163F72A389E12F5389A69A6E77F08F29E23165F626",
+    "bytes": 669035,
+    "imported": "2026-12-26T01:37:57.6391526Z"
+  }
+]

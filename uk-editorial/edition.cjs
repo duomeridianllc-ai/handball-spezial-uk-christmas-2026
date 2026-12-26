@@ -1,138 +1,138 @@
 // Copy and media for the UK edition. Each story has a stable fragment identifier.
 // Internal references for editorial checks only.
 const sources = {
-  // Offer and product exclusions checked on 24 December 2026. Product URLs are in media/uk.json.
-  range: ['adidas UK Spezial collection', 'https://www.adidas.co.uk/spezial'],
+  // The offer, dates and worked prices are illustrative. Each UK product URL is recorded in the media catalogue.
+  location: ['adidas LDN, 425 Oxford Street', 'https://www.oxfordstreet.co.uk/shop/adidas/'],
+  cover: ['Trebbi, adidas Flagship Store, Oxford Street', 'https://www.trebbi.co/portfolio'],
+  range: ['adidas UK Samba collection', 'https://www.adidas.co.uk/samba'],
+  results: ['adidas Group Q3 results', 'https://company.adidas.com/en/media/press-releases/adidas-achieves-record-results-in-the-third-quarter-of-2026-and-increases-full-year-profit-outlook'],
   winter: ['adidas UK Winter Sale', 'https://www.adidas.co.uk/outlet'],
   vouchers: ['adidas UK voucher and bundle guidance', 'https://www.adidas.co.uk/help/vouchers-gift-cards/how-do-i-use-my-voucher'],
   returns: ['adidas UK returns and refunds', 'https://www.adidas.co.uk/help/returns-refunds'],
-  archive: ['adidas Originals archive', 'https://www.adidas.co.uk/go/campaign/originals/archive/spezial'],
-  gq: ['British GQ', 'https://www.gq-magazine.co.uk/article/maharishi-adidas-handball-spezial-core-black-2023'],
-  independent: ['The Independent', 'https://www.independent.co.uk/news/media/press/all-together-then-how-the-fanzine-the-end-gave-liverpool-its-voice-6256353.html'],
+  product: ['adidas UK Samba OG B75806', 'https://www.adidas.co.uk/samba-og-shoes/B75806.html'],
   care: ['Clarks’ guide to caring for suede', 'https://www.clarks.com/en-gb/editorial/suede-shoe-care'],
-  results: ['Adidas third-quarter results for 2026', 'https://company.adidas.com/en/media/press-releases/adidas-achieves-record-results-in-the-third-quarter-of-2026-and-increases-full-year-profit-outlook']
 }
 const images = {
-  stands: ['Dark blue trainers on concrete steps next to a row of red stadium seats', 'The Night Indigo pair on the steps of a stand.', '50% 100%'],
-  hero: ['One grey suede trainer propped against the gum sole of the other', 'Grey Strata pairs soft grey suede with off-white stripes and a gum sole.', '50% 69%'],
-  turnstile: ['Green trainers alongside black and white pairs at a crowd barrier', 'A modern take on matchday colours, pictured on the approach to a ground.', '50% 88%'],
-  street: ['A person walking past shutters in black trainers with red stripes', 'Three red stripes stand out against the black uppers.', '50% 97%'],
-  fence: ['White and navy trainers with white socks beside a brick wall', 'White trainers and navy stripes against the brickwork outside a ground.', '50% 100%'],
-  steps: ['A seated model wearing pale green trainers and striped socks', 'Dark green stripes on the socks pick up the paler green of the Magic Lime trainers.', '50% 100%'],
-  laces: ['A pair of grey trainers, one viewed from above and the other from the side', 'The suede on the toe and the rubber around the sole need different care.', '50% 49%'],
-  red: ['Burgundy trainer with cream stripes and a gum sole', 'Shadow Red looks closer to burgundy than scarlet. The cream stripes pick out the heel tab.', '50% 64%'],
-  black: ['Black laces and the rounded toe of a Core Black trainer seen from above', 'The UK size is printed inside the shoe. Check the label on a pair that still fits.', '50% 48%'],
-  check: ['Fine checks beneath the bronze stripes of a khaki trainer', 'The checks on Khaki Three are easiest to see around the toe.', '50% 65%'],
-  club: ['White Liverpool FC trainer with red stripes and a gum sole', 'The red stripes on this Liverpool FC edition put club colours in plain sight.', '50% 64%']
+  stands: ['White and black Samba OG trainers worn with black trousers and green-striped socks', 'White and black Samba OG (B75806).', '50% 85%'],
+  hero: ['Two navy Samba OG trainers with pale stripes, a spare set of laces and a small gold-coloured charm', 'The Night Indigo pair is shown with a second set of laces in the same pale shade as the stripes.', '50% 56%'],
+  turnstile: ['Black Samba OG trainers and blue socks on someone sitting on the back of a car', 'A flash of blue above a pair of black Sambas in a recent adidas campaign.', '50% 84%'],
+  street: ['Leopard-print Samba OG trainers with bright red laces worn with white socks and brown trousers', 'On this brown Samba OG, the red laces stand out against a leopard print.', '50% 72%'],
+  fence: ['White Samba OG with pink stripes and a light brown sole', 'On the Clear Pink pair, the stripes are only a shade darker than the white upper.', '50% 56%'],
+  steps: ['A white Samba OG with bright red stripes worn with a white sock', 'Solar Red at the heel and on the stripes, in a still from the adidas film.', '50% 56%'],
+  laces: ['Brown Samba OG with pale stripes worn with brown tracksuit bottoms', 'A close look at the toe and the edge of the sole on the brown Samba OG. Still from an adidas film.', '50% 66%'],
+  red: ['Maroon Samba OG with a dark patterned upper and cream stripes', 'The pattern on the maroon upper is clearest just behind the stripes.', '50% 56%'],
+  black: ['White laces, a green tongue logo and green lining seen from above', 'A view from above shows the green lining. Look inside the shoe for the UK size.', '50% 50%'],
+  check: ['Cream Samba OG with an open weave, brown stripes and a pale gum sole', 'The weave is easiest to see around the heel of this Cream White pair.', '50% 55%'],
+  club: ['Deep red Samba OG with matching laces, off-white stripes and a gum sole', 'Team Maroon carries the same deep red from the laces to the toe, with off-white stripes at the sides.', '50% 56%']
 }
 const stories = [
-  {id:'story', section:'Culture', image:'stands',
-   title:'How a handball shoe found a home on Britain’s terraces',
-   deck:'The adidas Handball Spezial was designed for a polished court. So how did it end up on the concrete steps of football grounds?',
+  {id:'story',section:'Culture',image:'stands',
+   title:'Why a two-for-one deal on Samba OGs could be worth it',
+   deck:'One pair for you, one to wrap. When would a free second pair beat 30% off? It depends on who else is on your Christmas list.',
    body:[
-    'The clue is underneath. Turn a Handball Spezial over and the first thing you see is a broad expanse of gum rubber. It was designed to grip an indoor floor when a player changed direction at speed.',
-    'The football supporters who took a shine to it had a different use for a pair of trainers. On a Saturday afternoon, the right shoes could tell the person next to you where you had been.',
-    {h:'A shoe for a different sport'},
-    'Adidas introduced the Handball Spezial in 1979. The original combined a suede upper with a low sole, keeping the foot close to the court.',
+    'Your sister has been borrowing your white Sambas since September. You’ve had your eye on a navy pair for weeks. If both boxes could come home for the price of one, who would you put on the gift tag?',
+    'Before the Christmas sales catch your eye, work out whether you’d buy both pairs anyway.',
+    {h:'When two for one wins'},
+    'If each pair cost £90, a 30% discount on both would bring the bill to £126. With the second pair free, you’d pay £90 for the two. That £36 difference could go towards another present.',
     {photo:'hero'},
-    'By the mid-1980s, the shoe was already being worn at football grounds. It was part of a wider interest in continental sportswear. Supporters travelling abroad for European ties could bring back a pair that was difficult to find in their local shops.',
-    {h:'What survived the trip'},
-    'Put the grey pair above next to a navy one and look past the stripes. The curve of the toe and the thin strip of rubber along the side give both pairs the low profile of the original handball shoe.',
-    'At Christmas, that history gives a familiar present an extra layer. For someone who remembers the scramble to find a particular pair, the sight of a gum sole under the wrapping paper might bring back a whole away day.',
+    'If you only wanted the navy pair, the sums would go the other way. At 30% off you’d pay £63. Spending £90 to take home an extra pair would leave you £27 down.',
+    {h:'Who gets the second box?'},
+    'Picture the person who’d open it. If they keep borrowing your trainers, you’ve got a good clue about the colour. If they’ve already sent you a link, check the product code on the box against the one on the page.',
+    'The navy pair pictured here has pale laces to match the stripes. Thread them through before wrapping, and leave the darker set in the box so the choice is theirs.',
     {offer:{
       heading:'Who would you give the second pair to?',
-      text:'Perhaps you’d give it to the person who took you to your first match. Our Christmas idea is simple. You’d buy one pair of Handball Spezial trainers and get a second pair free to give away when you next meet.',
+      text:'Perhaps you’d give it to the person who took you to your first match. If you bought one pair of Samba OG trainers and got a second pair free, you could wrap it up for the next time you meet.',
       question:'What happens if I tap the banner on the front page?',
-      answer:'It opens the Spezial collection on the adidas UK website. The link doesn’t add anything to your bag or apply a discount.'
+      answer:'It opens the Samba collection on the adidas UK website.'
     }}
    ],next:'terraces'},
   {id:'details',section:'Christmas',image:'hero',
-   title:'Buying trainers as a surprise? Start by the front door',
-   deck:'An old pair can tell you more about someone’s taste than a Christmas wish list. Here are three things worth checking.',
+   title:'Giving the second pair as a surprise? Check three things first',
+   deck:'The best clue to a gift they’ll wear on Boxing Day might be sitting by the front door.',
    body:[
-    'The smartest pair in the hall might be the one that pinches. Look instead for the shoes with a worn heel, a crease across the toe and laces that have been threaded back through more than once.',
-    {h:'Read the right number'},
-    'Look for the UK marking on the label inside a pair they still wear. A single label can carry several different sizes. Note the make and model as well as the number, especially if you are switching between brands.',
+    'Start with the trainers they wore yesterday. The pair with creases across the toes and a heel worn down on one side tells you what they’ll happily spend a day in.',
+    {h:'1. Find their UK size'},
+    'Look inside the tongue for the size marked UK. A label can carry several numbers, including a US size that looks almost right. Take a note of the model as well, especially if you’re switching brands.',
     {photo:'black'},
-    'For the Grey Strata pair at the top of this guide, adidas UK recommends the wearer’s usual size. Only trying the trainers on will tell you whether the toe feels too narrow or the heel slips.',
+    'If they already wear Sambas, check which version they own. A photo of the label is a useful way to keep the size and product code together.',
     {offer:{
       heading:'Could you choose two different sizes?',
-      text:'Say you wear a UK 8 and the person you’re buying for takes a UK 5½. Adidas UK hasn’t published terms for this two-for-one idea, so we can’t say whether you could mix sizes. Check the fit advice for each pair before you order.',
-      question:'Would Grey Strata qualify?',
-      answer:'Adidas UK currently excludes Grey Strata (KZ6705) from all promotions, even if both sizes are in stock.'
+      text:'Say you wear a UK 8 and the person you’re buying for takes a UK 5½. Check whether the offer allows two different sizes and read the fit advice for each pair before you order.',
+      question:'How do I check sizes for the white and black Samba OG?',
+      answer:'Look for product code B75806 on adidas UK and check which UK sizes are available for that colour.'
     }},
-    {h:'Find the detail they keep choosing'},
-    'If three very different pairs all have a dark sole, that may be the detail worth repeating. Check the colour of the laces and the heel tab before choosing a brighter upper.',
-    {h:'Leave room to change their mind'},
-    'Ask for a gift receipt and check when the returns period ends. Keep the box and tags, and suggest trying the trainers on indoors. It’s much easier to spot a slipping heel on the landing than to put up with it all the way home.'
+    {h:'2. Look for a colour they repeat'},
+    'If their favourite trainers all have dark uppers and light soles, the Night Indigo pair at the top of this guide is a good place to start. The pale laces in the box give them a second way to wear it.',
+    {h:'3. Plan for a change of size'},
+    'Check how an exchange would work if you bought two pairs together. Keep both boxes and the receipt, and leave the tags on until you’ve each tried your trainers indoors.'
    ],next:'colour'},
   {id:'business',section:'Business',image:'street',
-   title:'What record sales at Adidas tell us about the Spezial',
-   deck:'The sportswear company reported its biggest quarter yet. Its figures leave one question about the trainers unanswered.',
+   title:'Why would a brand offer a second pair free?',
+   deck:'A free pair could turn one Christmas shopper into two fans of the same shoe. What would the shop gain from the deal?',
    body:[
-    'Adidas reported worldwide sales of €7,252m in the third quarter of 2026, up from €6,630m a year earlier. The company described the result as a quarterly record.',
+    'Say you and a friend both want new trainers. A price cut might tempt one of you into the shop. A two-for-one offer gives you a reason to send the link to the other person before you’ve even picked a colour.',
     {chart:true},
-    'That was a rise of €622m, or 9%. Stripping out the effect of exchange rate movements, Adidas put growth at 7%.',
-    {h:'Where does the Handball Spezial fit in?'},
-    'Adidas highlighted new versions of the Handball Spezial and Samba, including designs with double laces.',
-    'It did not give a separate UK sales figure for the Handball Spezial. The group total covers clothing, accessories and other footwear around the world. It cannot tell us how many pairs of this particular trainer went into British shopping bags.',
+    'For the shop, the attraction is the size of the order. A shopper who would have spent £63 on a single pair at 30% off might spend £90 to take home two. The shop would also have to cover the cost of a second pair.',
+    {h:'Why Christmas makes a difference'},
+    'At Christmas you may already be shopping for someone else. If a free pair takes care of a present, it frees up the money you’d set aside for that person.',
+    'Two people can like the same trainer and still choose very different colours. One might go for the leopard print and red laces above while the other sticks to black and white.',
     {offer:{
-      heading:'What does the UK winter sale include?',
-      text:'Adidas UK has reduced the price of selected pairs. The idea of a free second pair comes from this Christmas edition. The company’s quarterly results make no link between its sales record and a Christmas giveaway.',
+      heading:'How much would two pairs cost?',
+      text:'At £90 a pair, 30% off both would bring the total to £126. With two for one, you’d pay £90 for both, saving another £36.',
       question:'How would I spot the saving in my bag?',
       answer:'Check the order summary before paying. For two identical pairs, the total for the trainers after a two-for-one discount should match the cost of a single pair. Check delivery charges separately.'
     }}
    ],next:'story'},
   {id:'terraces',section:'Football',image:'turnstile',
-   title:'The Liverpool fans who went to Paris in search of trainers',
-   deck:'Liverpool were playing Real Madrid in a European Cup final. Peter Hooton and his friends also had some shopping to do.',
+   title:'Who on the away coach deserves your second pair?',
+   deck:'For the friend who sorts the tickets, saves you a seat and always knows which train stops near the ground.',
    body:[
-    'A trip to Paris in 1981 offered Liverpool supporters two possibilities. They could see their team play Real Madrid in the European Cup final and, if they knew where to look, come home with a pair of trainers their friends had never seen.',
-    'Peter Hooton, later the lead singer of The Farm, recalled how he and his friends passed up the Louvre and Versailles to hunt for a shop rumoured to stock rare adidas trainers. He later doubted the place had ever existed. His account doesn’t name a particular model.',
-    {h:'A second trip to Paris'},
-    'Hooton returned to Paris a few months later to see The Clash. Sitting in on interviews with the band gave him the confidence to start a magazine of his own.',
-    'The first issue of <i>The End</i> appeared in September 1981. Its writers followed music, football and the unwritten rules of what to wear, often taking the mickey out of all three.',
+    'There’s someone in every group who gets the away trip organised. They’re the one checking the engineering works in November for a match you’ve barely thought about in December.',
+    'If you could give them a pair of Sambas at Christmas, which colour would they wear to the first fixture of the new year?',
+    {h:'Start with their scarf'},
+    'A black trainer with white stripes goes with almost any club colours. Look at the blue socks above. That sliver of colour above the ankle is enough to tie a pair of black Sambas to a blue scarf.',
+    'For someone who wears red from the minute they leave the house, there’s a choice between a hint of it on a white shoe and a whole trainer in deep maroon.',
     {photo:'club'},
-    'The modern Liverpool FC edition above takes the guesswork out of one thing at least. The red stripes give the person next to you a fair idea of which team you support.',
+    'The Team Maroon pair would look good with dark denim. For the finishing touch, tuck a note into the box with the date of your next away day and a promise that this time you’ll sort the tickets.',
     {offer:{
-      heading:'Would the Liverpool edition count?',
-      text:'Imagine turning up at Anfield in the same white and red trainers as the mate who sits next to you. There’s a catch, though. Adidas UK excludes the Liverpool FC Handball Spezial from some promotions. You’d need to see this edition listed among the eligible pairs.',
+      heading:'Would the Team Maroon edition count?',
+      text:'Imagine turning up at Anfield in the same maroon and off-white trainers as the mate who sits next to you. To check whether a deal covers Team Maroon, look for the product code in the retailer’s list of eligible pairs.',
       question:'How can I tell which edition I’m looking at?',
-      answer:'Look for product code KI5241 on the Liverpool FC pair pictured above. A white trainer with red stripes can look much the same in a small photograph. The code identifies the exact version, so you can check the exclusions for that shoe.'
+      answer:'Look for product code LA2431 on the Team Maroon pair pictured above. A maroon trainer with cream stripes can look much the same in a small photograph. The code identifies the exact version.'
     }}
    ],next:'story'},
   {id:'colour',section:'Style',image:'red',
-   title:'What you miss when you choose trainers by colour alone',
-   deck:'A bold stripe or a fine check? The differences between two pairs are easier to spot up close.',
+   title:'One pair to keep, one to give. Maroon or cream?',
+   deck:'Try choosing your second pair by the clothes you already wear. A navy coat and a pale knit point in different directions.',
    body:[
-    'Take the Khaki Three pair below. Stand a few paces back and it is the three bronze stripes that catch the eye. Up close, a much finer grid runs across the fabric between them. It gives the shoe the look of a checked shirt seen under a plain jacket.',
+    'If your winter wardrobe is mostly dark denim and navy wool, try the Cream White Samba OG. The pale upper stands out below a turned-up cuff, and the brown stripes pick up the colour of a leather belt or bag.',
     {photo:'check'},
-    {h:'A different sort of contrast'},
-    'On Shadow Red, the cream stripes stand out against the burgundy from across the room. Look between them and you can pick out a fine, scale-like texture that runs right across the toe.',
+    {h:'When maroon earns its place'},
+    'With stone trousers and an oatmeal jumper, the maroon pair at the top of this page adds a deeper colour. Look between the cream stripes in the second film and you’ll see the pattern catch the light as the shoe turns.',
     {offer:{
-      heading:'Could you mix checks and stripes?',
-      text:'Imagine keeping Shadow Red and giving Khaki Three to a friend. Both are Handball Spezial trainers, but adidas UK excludes Khaki Three from some promotions. There’s no confirmation that the two colours could be combined in a two-for-one offer.',
+      heading:'Could you mix maroon and cream?',
+      text:'Imagine keeping Maroon and giving Cream White to a friend. Both are Samba OG trainers, but each colour has its own product code.',
       question:'Which details should I compare?',
-      answer:'Look for KI8686 on Shadow Red and KI2970 on Khaki Three. Check each colour’s product page in turn. If a shop offers a free second pair, the terms should say whether you can mix colours and which pair is free.'
+      answer:'Look for IH3979 on Maroon and JI3185 on Cream White. Check each colour’s product page in turn. If a shop offers a free second pair, the terms should say whether you can mix colours and which pair is free.'
     }},
-    'For a Christmas present, one useful clue is already hanging on the coat hook. Someone who wears a busy scarf against a plain coat might appreciate the check. For someone whose only flash of colour is a pair of socks, the burgundy is a bolder way to do the same thing.'
+    'Still undecided? Send the two pictures to the person you have in mind and ask which pair would suit you. They might tell you which one they’d keep for themselves.'
    ],next:'details'},
   {id:'care',section:'Everyday life',image:'laces',
-   title:'Why damp suede trainers should stay away from the radiator',
-   deck:'How to dry muddy suede after a Boxing Day walk and brush it clean without spreading grit from the soles.',
+   title:'Keeping both pairs? Give them alternate days off',
+   deck:'A damp Boxing Day walk is a good reason to have a second pair of Sambas by the door.',
    body:[
-    'When the mat by the front door is full of wet shoes, the space under the radiator looks tempting. Suede is better left to dry away from direct heat.',
-    'Check the material before you start. The soft, raised fibres on a suede toe need a lighter touch than the rubber edge of the sole. A shoe can have both, as well as fabric panels and smooth leather trim.',
+    'You come home from a muddy walk with an hour to spare before you have to head out again. This is when a second pair earns its space in the hall. Change your trainers and give the wet pair time to dry.',
+    'The brown Samba OG pictured here combines suede and leather. Check the care instructions for each material before you start. The soft fibres on a suede toe need a gentler touch than the edge of a rubber sole.',
     {offer:{
       heading:'When should the second pair come out of the box?',
       text:'If you kept both pairs, you could wear one while the other dried naturally. If you gave the second pair to a friend, it would be worth keeping both boxes until you’d each tried your trainers on indoors.',
       question:'Could I return just one pair?',
-      answer:'There are no return terms for this proposed deal. Before splitting a two-for-one purchase between two households, ask whether returning one pair would affect the refund. Keep both boxes, the tags and the order details until everyone is happy with the fit.'
+      answer:'Before splitting a two-for-one purchase between two households, ask whether returning one pair would affect the refund. Keep both boxes, the tags and the order details until everyone is happy with the fit.'
     }},
-    {h:'Give the brush a chance'},
-    'Let wet mud dry before you try to lift it. Use a brush intended for suede and work gently in short, straight strokes. Keep the brush you use for gritty soles away from the upper.',
-    'Keep suede away from radiators and out of the washing machine. Follow the instructions for the particular pair before applying a cleaner, especially if the colours are very different.',
-    'For a pale stripe beside dark suede, a clean brush is a small precaution worth taking. Otherwise the mark you lift from one part of the shoe can end up on another.'
+    {h:'Let the first pair dry naturally'},
+    'Keep damp suede away from radiators. Once the mud has dried, lift it with a suede brush using short, gentle strokes.',
+    'Use a separate brush on the soles so grit doesn’t find its way back onto the uppers. Check the label before applying a cleaner, particularly where two colours meet.',
+    'When the first pair is dry, put it back by the door. Tomorrow you can give the other pair a day off.'
    ],next:'details'}
 ]
 module.exports={stories,sources,images}

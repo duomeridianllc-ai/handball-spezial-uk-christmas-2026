@@ -5,17 +5,42 @@ const {stories, images, sources} = require('./uk-editorial/edition.cjs')
 const root = path.join(__dirname, 'uk-editorial')
 const read = file => fs.readFileSync(path.join(root,file),'utf8')
 const media = {...JSON.parse(read('media/uk.json')), ...JSON.parse(read('media/features.json'))}
+const editorial = JSON.parse(read('media/editorial.json'))
+const cards={story:'matchday',details:'styleGreen',colour:'styleRed',care:'styleBrown'}
 const assets = {}
+function verifyPhotograph(m) {
+  const page=new URL(m.sourcePage), source=new URL(m.asset)
+  const providers={'www.trebbi.co':'www.trebbi.co','www.adidas.jp':'images.wear2.jp','news.adidas.com':'preview.thenewsmarket.com','www.adidas.com':'brand.assets.adidas.com'}
+  assert.equal(page.protocol,'https:')
+  assert.equal(source.protocol,'https:')
+  assert.equal(source.hostname,providers[page.hostname])
+  assert(source.pathname.endsWith('.jpg') && /^[a-zA-Z0-9-]+\.jpg$/.test(m.file))
+}
 const bytes = file => fs.readFileSync(path.join(root,file))
 for (const [key,m] of Object.entries(media)) {
   assert.equal(new URL(m.page).hostname,'www.adidas.co.uk')
   assert(m.page.endsWith('/'+m.id+'.html') && m.file.startsWith(m.id))
   assert(new URL(m.source).hostname==='assets.adidas.com' && m.source.toUpperCase().includes(m.id))
+  assert.equal(m.page,'https://www.adidas.co.uk/samba-og-shoes/'+m.id+'.html')
+  if (m.asset) verifyPhotograph(m)
+  if (m.campaignUrl) {
+    assert.equal(new URL(m.campaignUrl).hostname,'brand.assets.adidas.com')
+    assert.equal(new URL(m.campaignUrl).pathname.split('/').at(-1),new URL(m.campaignSource).pathname.split('/').at(-1))
+  }
   if(m.url) assert(m.url.includes(new URL(m.source).pathname.split('/').at(-2)))
   const buf=bytes('media/'+m.file)
   const film=m.file.endsWith('.mp4')
   assert(film ? buf.toString('ascii',4,8)==='ftyp' : buf.readUInt16BE()===0xffd8)
   assets[key]='data:'+(film?'video/mp4':'image/jpeg')+';base64,'+buf.toString('base64')
+}
+for (const [key,m] of Object.entries(editorial)) {
+  verifyPhotograph(m)
+  assert(m.alt && m.position && !(key in media))
+  if(m.productKey)assert(m.caption && m.file.startsWith(media[m.productKey].id))
+  const buf=bytes('media/'+m.file)
+  assert.equal(buf.readUInt16BE(),0xffd8)
+  assets[key]='data:image/jpeg;base64,'+buf.toString('base64')
+  images[key]=[m.alt,m.caption,m.position]
 }
 const arrow='<svg viewBox="0 0 16 16" aria-hidden="true" class="arr"><path d="M5 2l6 6-6 6"/></svg>'
 const externalArrow='<svg class="external-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20 19 5M6 5h13v13"/></svg>'
@@ -23,10 +48,9 @@ const flag='<svg viewBox="0 0 18 22" aria-hidden="true"><path d="M2 2h14v18l-7-5
 const play='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l13 8-13 8z"/></svg>'
 const ext=''
 const by=id=>stories.find(s=>s.id===id)
-const productLabels={club:'the Liverpool FC edition',fence:'the Arsenal FC edition',street:'Core Black / MUFC Red'}
 function dest(key) {
-  const label=productLabels[key]||media[key].name
-  return `<a class="destination shop-action" href="${media[key].page}"${ext}><span>View ${label} at adidas UK<span class="sr"></span></span>${externalArrow}</a>`
+  const label=media[key].name
+  return `<a class="destination shop-action" href="${media[key].page}"${ext}><span>View ${label} at adidas UK</span>${externalArrow}</a>`
 }
 function photo(key,hero=false){
  const [alt,,position]=images[key]
@@ -34,31 +58,30 @@ function photo(key,hero=false){
 }
 function frame(key){
  const [,caption]=images[key]
- return '<figure><button class="enlarge" type="button" aria-label="Enlarge photograph">'+photo(key)+'<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7M3 14v7h7"/></svg></span></button><figcaption>'+caption+'</figcaption>'+dest(key)+'</figure>'
+ return '<figure><button class="enlarge" type="button" aria-label="Enlarge photograph">'+photo(key)+'<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7M3 14v7h7"/></svg></span></button><figcaption>'+caption+'</figcaption>'+dest(editorial[key]?.productKey||key)+'</figure>'
 }
 const filmIndex=[
- {id:'films',section:'Video',image:'steps',title:'Magic Lime on the move',deck:'Watch how the white stripes stand out against the pale green suede.',key:'lime'},
- {id:'second-film',section:'Video',image:'fence',title:'Collegiate Navy from every angle',deck:'Watch the outline of the gum sole as the navy trainer turns.',key:'navy'}
+ {id:'films',section:'Video',image:'steps',title:'Solar Red on the move',deck:'As the wearer turns away, the three red stripes disappear and a red heel tab comes into view.',key:'firstClip'},
+ {id:'second-film',section:'Video',image:'red',title:'Maroon from every angle',deck:'Watch the light catch the pattern between the cream stripes and the heel as the Samba OG turns.',key:'secondClip'}
 ]
 const countWords=s=>s.body?s.body.map(b=>typeof b==='string'?b:b.offer?.text||'').join(' ').replace(/<[^>]+>/g,'').trim().split(/\s+/).length:0
 const readTime=s=>Math.max(1,Math.ceil(countWords(s)/220))+' min read'
 function meta(s){return '<div class="meta">'+(s.key?'Silent film':readTime(s))+'<span>'+s.section+'</span></div>'}
 function card(s,kind='',pic=true,desc=true){
- const src=s.key==='navy'?'<video data-asset="navy" preload="auto" playsinline muted aria-label="Navy trainer"></video>':photo(s.image,kind==='lead')
+ const src=s.key==='secondClip'?'<video data-asset="secondClip" preload="auto" playsinline muted aria-label="Maroon Samba OG"></video>':photo(kind==='lead'?'storefront':cards[s.id]||s.image,kind==='lead')
  const img=pic?'<div class="tile">'+src+(s.key?'<span class="play">'+play+'</span>':'')+'</div>':''
  return '<a class="card '+kind+'" href="#'+s.id+'">'+img+'<div class="card-copy"><h2>'+s.title+'</h2>'+(desc?'<p>'+s.deck+'</p>':'')+meta(s)+'</div></a>'
 }
 const back='<a href="#top" class="back">'+arrow+' UK Christmas edition</a>'
-const sales=[['Q3 2025',6630],['Q3 2026',7252]]
-const delta=sales[1][1]-sales[0][1]
-assert(delta===622 && Math.round(delta*100/sales[0][1])===9)
-assert.deepEqual(sales.map(x=>x[1]),[18735-12105,20587-13335])
-const chart='<figure class="chart"><h3>Adidas global revenue</h3>'+sales.map(([label,n])=>'<div class="bar"><span>'+label+'</span><div><i style="width:'+n/80+'%"></i></div><b>€'+n.toLocaleString('en-GB')+'m</b></div>').join('')+'<figcaption>Worldwide revenue in euros, July to September. Bars start at zero.</figcaption></figure>'
+// An example for explaining the two-for-one calculation, independent of live pricing.
+const examplePrice=90
+const totals=[['Full price',examplePrice*2],['2 for 1',examplePrice]]
+const chart='<figure class="chart"><h3>What if each pair cost £'+examplePrice+'?</h3>'+totals.map(([label,n])=>'<div class="bar"><span>'+label+'</span><div><i style="width:'+100*n/totals[0][1]+'%"></i></div><b>£'+n+'</b></div>').join('')+'<figcaption>If two friends split the £'+examplePrice+' bill equally, they’d pay £'+examplePrice/2+' each and save 50% apiece.</figcaption></figure>'
 const offerDates='<time datetime="2026-12-25">25</time>–<time datetime="2026-12-31">31 December 2026</time>'
 function offerNote({heading,text,question,answer}){
  return `<aside class="offer-note" aria-label="Buy one, get one free">
   <strong class="offer-label">Buy one, get one free</strong>
-  <p class="offer-status">Adidas UK has not confirmed this proposed offer for <span>${offerDates}</span>.</p>
+  <p class="offer-status"><span>${offerDates}</span></p>
   <h2>${heading}</h2>
   <p>${text}</p>
   <details>
@@ -84,11 +107,13 @@ const insert = {
  contents:stories.map((s,i)=>'<li><a href="#'+s.id+'"><b>'+(i+1)+'</b>'+s.title+'</a></li>').join(''),
  articles:stories.map(article).join('\n'),
  films:filmIndex.map((s,i)=>'<figure class="film" '+(i?'id="second-film"':'')+'><h2>'+s.title+'</h2><video data-asset="'+s.key+'" controls muted playsinline loop preload="auto" aria-label="'+s.title+' — silent film"></video><figcaption>'+s.deck+'</figcaption>'+dest(s.key)+(i?'':'<a href="#second-film" class="jump">Next film '+arrow+'</a>')+'</figure>').join(''),
- gallery:['fence','turnstile','stands','street','steps'].map(k=>frame(k)).join('')
+ gallery:['fence','turnstile','galleryWhite','street','steps'].map(k=>frame(k)).join('')
 }
 const html=read('feature.html').replace('{{campaign}}',read('campaign.html')).replace(/{{(\w+)}}/g,(_,key)=>{assert(Object.hasOwn(insert,key),key);return insert[key]})
 assert(!html.match(/{{\w+}}/))
-const out=path.join(__dirname,'jornal')
-fs.mkdirSync(out,{recursive:true})
-fs.writeFileSync(path.join(out,'index.html'),html)
+for (const directory of ['jornal','public']) {
+  const out=path.join(__dirname,directory)
+  fs.mkdirSync(out,{recursive:true})
+  fs.writeFileSync(path.join(out,'index.html'),html)
+}
 console.log(stories.length+' articles, '+Object.keys(assets).length+' media files, '+(Buffer.byteLength(html)/1e6).toFixed(2)+' MB')

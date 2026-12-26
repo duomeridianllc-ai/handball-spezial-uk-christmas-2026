@@ -67,8 +67,12 @@ input{border:2px solid #111;width:100%;border-radius:0;padding:11px 12px;margin-
 .tiny h2::before{display:inline-block;content:"";border-block:7px solid transparent;border-left:12px solid currentColor;margin-right:7px}
 .shelf{margin-top:30px;border-top:2px solid #202224;padding-top:12px}
 .shelf>h2{font:720 19px/1.3 var(--sans);text-transform:uppercase;margin-bottom:16px}.shelf>h2 a:hover{text-decoration:underline}
-.videos{grid-template-columns:1fr 1fr}.film-tile .tile{aspect-ratio:16/9}.film-tile video{object-position:center 78%}
-.tile:has([data-asset="hero"]){aspect-ratio:1.41}.tile [data-asset="hero"]{object-position:50% 72%!important}
+.videos{grid-template-columns:1fr 1fr}.film-tile .tile{aspect-ratio:16/9}.film-tile video{object-position:center}.tile [data-asset="steps"]{object-position:50% 85%}
+.tile:has([data-asset="styleGreen"]){aspect-ratio:1.41}
+/* Frame the on-foot panel from the original, full-size adidas style guide. */
+.tile img:is([data-asset="styleGreen"],[data-asset="styleRed"]){position:absolute;width:206%;height:auto;max-width:none;right:0;top:var(--focus);transform:translateY(calc(-1 * var(--focus)))}
+.tile img[data-asset="styleGreen"]{--focus:74%}
+.tile img[data-asset="styleRed"]{--focus:68%}
 .play{position:absolute;bottom:0;left:0;background:white;padding:11px}.play svg{width:24px}
 .contents ol{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:30px}.contents a{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding:16px 0;font:630 18px/1.25 var(--serif)}
 .contents b{font:500 30px/1 var(--serif);color:var(--red)}.contents a:hover{text-decoration:underline}
