@@ -284,9 +284,11 @@ document.addEventListener("DOMContentLoaded", () => {
   colors.forEach((link) => {
     link.onclick = (event) => {
       event.preventDefault();
-      select(bySku.get(link.dataset.sku));
+      const picked = bySku.get(link.dataset.sku);
+      select(picked);
       previewPair = 1;
       savePairs(link.hash);
+      kangoWarmProduct(picked?.id);
     };
   });
   const firstSizes = sizes[0].closest(".size-selector_size-selector__poW0M");
@@ -353,6 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
       showGallery(v);
       previewPair = 2;
       savePairs();
+      kangoWarmProduct(v.id);
     };
     a.onkeydown = (e) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -547,6 +550,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function openBag() {
     renderBag();
+    for (const entry of basket) {
+      kangoWarmProduct(entry.v?.id, true);
+      kangoWarmProduct(entry.gift?.id, true);
+    }
     bagItems.scrollTop = 0;
     bag.showModal();
     bag.getBoundingClientRect();
@@ -720,7 +727,7 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         response = await fetch(
           KANGO_API + "produtos/" + encodeURIComponent(productId) + "?" + query,
-          { credentials: "omit", referrerPolicy: "no-referrer" },
+          { credentials: "same-origin", referrerPolicy: "no-referrer" },
         );
       } catch {
         throw Error("Could not connect to checkout. Please try again.");
@@ -768,6 +775,26 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     return { productId: product.id, variantId: variant.id, quantidade: 1 };
   }
+
+  const kangoWarmTimers = new Map();
+  function kangoWarmProduct(sku, immediate = false) {
+    if (location.protocol !== "https:") return;
+    const productId = KANGO_PRODUCT_IDS[sku];
+    if (!productId) return;
+    const run = () => {
+      kangoWarmTimers.delete(productId);
+      kangoFetchProduct(productId).catch(() => {});
+    };
+    if (immediate) {
+      clearTimeout(kangoWarmTimers.get(productId));
+      run();
+      return;
+    }
+    clearTimeout(kangoWarmTimers.get(productId));
+    kangoWarmTimers.set(productId, setTimeout(run, 220));
+  }
+  kangoWarmProduct(current?.id, true);
+  if (gift) kangoWarmProduct(gift.id, true);
 
   window.addEventListener("pageshow", () => {
     $("#bag .bag-checkout").disabled = !basket.length;
@@ -822,7 +849,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "Content-Type": "application/json",
             "X-Kango-Key": KANGO_PUBLIC_KEY,
           },
-          credentials: "omit",
+          credentials: "same-origin",
           body: JSON.stringify(payload),
         });
       } catch {
