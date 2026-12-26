@@ -50,7 +50,7 @@ const ext=''
 const by=id=>stories.find(s=>s.id===id)
 function dest(key) {
   const label=media[key].name
-  return `<a class="destination shop-action" href="${media[key].page}"${ext}><span>View ${label} at adidas UK</span>${externalArrow}</a>`
+  return `<a class="destination shop-action" href="${media[key].page}"${ext}><span>See ${label} in the UK 2-for-1 flash sale</span>${externalArrow}</a>`
 }
 function photo(key,hero=false){
  const [alt,,position]=images[key]
@@ -61,8 +61,8 @@ function frame(key){
  return '<figure><button class="enlarge" type="button" aria-label="Enlarge photograph">'+photo(key)+'<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7M3 14v7h7"/></svg></span></button><figcaption>'+caption+'</figcaption>'+dest(editorial[key]?.productKey||key)+'</figure>'
 }
 const filmIndex=[
- {id:'films',section:'Video',image:'steps',title:'Solar Red on the move',deck:'As the wearer turns away, the three red stripes disappear and a red heel tab comes into view.',key:'firstClip'},
- {id:'second-film',section:'Video',image:'red',title:'Maroon from every angle',deck:'Watch the light catch the pattern between the cream stripes and the heel as the Samba OG turns.',key:'secondClip'}
+ {id:'films',section:'Video',image:'steps',title:'Solar Red in motion: a standout pick for the free second pair online',deck:'Watch the bright red stripes and heel tab move before checking live UK flash-sale stock.',key:'firstClip'},
+ {id:'second-film',section:'Video',image:'red',title:'Maroon from every angle: live in the UK 2-for-1 drop',deck:'Watch the light catch the woven pattern between the cream stripes and heel as the Samba OG turns.',key:'secondClip'}
 ]
 const countWords=s=>s.body?s.body.map(b=>typeof b==='string'?b:b.offer?.text||'').join(' ').replace(/<[^>]+>/g,'').trim().split(/\s+/).length:0
 const readTime=s=>Math.max(1,Math.ceil(countWords(s)/220))+' min read'
@@ -72,18 +72,19 @@ function card(s,kind='',pic=true,desc=true){
  const img=pic?'<div class="tile">'+src+(s.key?'<span class="play">'+play+'</span>':'')+'</div>':''
  return '<a class="card '+kind+'" href="#'+s.id+'">'+img+'<div class="card-copy"><h2>'+s.title+'</h2>'+(desc?'<p>'+s.deck+'</p>':'')+meta(s)+'</div></a>'
 }
-const back='<a href="#top" class="back">'+arrow+' UK Christmas edition</a>'
-// An example for explaining the two-for-one calculation, independent of live pricing.
+const back='<a href="#top" class="back">'+arrow+' UK Year-End Edition</a>'
+// Worked example for the UK 2-for-1 Samba OG flash sale.
 const examplePrice=90
-const totals=[['Full price',examplePrice*2],['2 for 1',examplePrice]]
-const chart='<figure class="chart"><h3>What if each pair cost £'+examplePrice+'?</h3>'+totals.map(([label,n])=>'<div class="bar"><span>'+label+'</span><div><i style="width:'+100*n/totals[0][1]+'%"></i></div><b>£'+n+'</b></div>').join('')+'<figcaption>If two friends split the £'+examplePrice+' bill equally, they’d pay £'+examplePrice/2+' each and save 50% apiece.</figcaption></figure>'
+const totals=[['Full price (2 pairs)',examplePrice*2],['UK flash sale (2 for 1)',examplePrice]]
+const chart='<figure class="chart"><h3>Full price vs the UK 2-for-1 flash sale</h3>'+totals.map(([label,n])=>'<div class="bar"><span>'+label+'</span><div><i style="width:'+100*n/totals[0][1]+'%"></i></div><b>£'+n+'</b></div>').join('')+'<figcaption>At £'+examplePrice+' a pair, two pairs cost £'+examplePrice*2+' at full price or £126 at 30% off. Online 2-for-1 drops two pairs to £'+examplePrice+' (£'+examplePrice/2+' each).</figcaption></figure>'
 const offerDates='<time datetime="2026-12-25">25</time>–<time datetime="2026-12-31">31 December 2026</time>'
 function offerNote({heading,text,question,answer}){
- return `<aside class="offer-note" aria-label="Buy one, get one free">
-  <strong class="offer-label">Buy one, get one free</strong>
-  <p class="offer-status"><span>${offerDates}</span></p>
+ return `<aside class="offer-note" aria-label="Adidas UK Website Flash Sale">
+  <strong class="offer-label">UK WEBSITE FLASH SALE · BUY 1, GET 1 FREE</strong>
+  <p class="offer-status">Valid strictly for UK online orders between <span>${offerDates}</span>. Not available in high-street stores.</p>
   <h2>${heading}</h2>
   <p>${text}</p>
+  <a class="destination shop-action offer-cta" href="${sources.range[1]}"><span>Check live UK sizes in the flash sale</span>${externalArrow}</a>
   <details>
    <summary>${question}</summary>
    <p>${answer}</p>
@@ -93,7 +94,8 @@ function offerNote({heading,text,question,answer}){
 const part=b=>typeof b==='string'?'<p>'+b+'</p>':b.h?'<h2>'+b.h+'</h2>':b.chart?chart:b.offer?offerNote(b.offer):frame(b.photo)
 function article(s){
  const next=by(s.next)
- return '<article id="'+s.id+'" class="page read" hidden>'+back+'<div class="kicker">'+s.section+'</div><h1>'+s.title+'</h1><div class="byline"><span>Christmas 2026 <i></i> '+readTime(s)+'</span><button type="button" class="save" aria-pressed="false" data-save="'+s.id+'">'+flag+'<span>Save</span></button></div>'+frame(s.image)+'<p class="standfirst">'+s.deck+'</p>'+s.body.map(part).join('')+'<div class="next"><span>Read next</span>'+card(next,'related',true,false)+'</div></article>'
+ const endCta='<a class="destination shop-action offer-cta" href="'+media[s.image].page+'"><span>Go straight to the UK flash sale product page</span>'+externalArrow+'</a>'
+ return '<article id="'+s.id+'" class="page read" hidden>'+back+'<div class="kicker">'+s.section+'</div><h1>'+s.title+'</h1><div class="byline"><span>Year-End 2026 <i></i> '+readTime(s)+'</span><button type="button" class="save" aria-pressed="false" data-save="'+s.id+'">'+flag+'<span>Save</span></button></div>'+frame(s.image)+'<p class="standfirst">'+s.deck+'</p>'+s.body.map(part).join('')+endCta+'<div class="next"><span>Read next</span>'+card(next,'related',true,false)+'</div></article>'
 }
 const font=(file,family)=>'@font-face{font-family:'+family+';font-weight:200 900;font-display:swap;src:url(data:font/woff2;base64,'+bytes('fonts/'+file+'.woff2').toString('base64')+') format("woff2")}'
 const insert = {

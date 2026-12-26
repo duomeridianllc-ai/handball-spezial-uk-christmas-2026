@@ -41,7 +41,7 @@ function showList(){
    if(only&&!favourites.has(id))continue
    const item=$(r.href)
    const body=item?[...item.children].filter(n=>!n.matches('.next,.back,.byline,#second-film')).map(n=>n.textContent):[]
-   const keywords=item?.querySelector('.offer-note')?'buy one get one free bogof two for one':''
+   const keywords=item?.querySelector('.offer-note')?'buy one get one free bogof two for one 2 for 1 flash sale samba og 90 45':''
    const copy=[r.title,r.category,keywords,...body].join(' ').toLocaleLowerCase('en-GB')
    if(query&&!copy.includes(query))continue
    const a=document.createElement('a'), tag=document.createElement('small')
@@ -130,7 +130,7 @@ function displayPage(restore=false){
  const page=pages.find(p=>p.id===id)||(id==='second-film'?$('#films'):$('#top'))
  for(const p of pages)p.hidden=p!==page
  const title=page.querySelector('h1').textContent.trim()
- document.title=page.id==='top'?originalTitle:title+' | UK Christmas edition'
+ document.title=page.id==='top'?originalTitle:title+' | UK Year-End Edition'
  for(const a of all('.rail a')){
   if(a.hash==='#'+page.id)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')

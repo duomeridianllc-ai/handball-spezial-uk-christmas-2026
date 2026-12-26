@@ -15,13 +15,14 @@ figcaption{display:block;color:#55585b;font:15px/1.35 var(--sans);margin:8px 0 0
 .read p.standfirst{font-weight:650;font-size:21px;line-height:1.42;letter-spacing:-.012em}
 .read h2:not(.card h2){font:665 29px/1.14 var(--serif);letter-spacing:-.017em;margin:29px 0 13px}
 .read p a,.credits a,figcaption a{text-decoration:underline;text-underline-offset:3px;font-weight:620}.read p a:hover,.credits a:hover,figcaption a:hover{color:var(--red)}
-.offer-note{margin:30px 0;border-top:3px solid var(--red);border-bottom:1px solid #b6b6b6;padding-top:13px;break-inside:avoid}
-.offer-label{display:block;color:var(--red);font:730 18px/1.2 var(--sans)}
-.offer-note .offer-status{margin:5px 0 0;font:400 15px/1.35 var(--sans);color:var(--grey);text-wrap:balance}
+.offer-note{margin:32px 0;border-top:4px solid var(--red);border-bottom:2px solid #202224;background:#faf7f5;padding:18px 20px 6px;break-inside:avoid}
+.offer-label{display:block;color:var(--red);font:760 14px/1.25 var(--sans);letter-spacing:.05em;text-transform:uppercase}
+.offer-note .offer-status{margin:6px 0 0;font:600 14px/1.35 var(--sans);color:#202224;text-wrap:balance}
 .offer-status span{white-space:nowrap}
-.read .offer-note h2:not(.card h2){margin:16px 0 9px;font-size:clamp(23px,4vw,27px);text-wrap:pretty}
-.offer-note h2+p{margin:0 0 15px}
-.offer-note details{border-top:1px solid var(--line)}
+.read .offer-note h2:not(.card h2){margin:14px 0 9px;font-size:clamp(23px,4vw,27px);text-wrap:pretty}
+.offer-note h2+p{margin:0 0 16px}
+.offer-note .offer-cta{width:100%;margin:4px 0 16px;text-decoration:none}
+.offer-note details{border-top:1px solid #d4d0cc}
 .offer-note summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;min-height:48px;font:680 17px/1.25 var(--sans)}
 .offer-note summary::-webkit-details-marker{display:none}
 .offer-note summary::after{content:"";flex:none;width:16px;height:16px;margin-right:4px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}
@@ -33,7 +34,7 @@ figcaption{display:block;color:#55585b;font:15px/1.35 var(--sans);margin:8px 0 0
 .next{margin-top:36px;padding:12px 0 0;border-top:2px solid #222}.next>span{font-weight:700;text-transform:uppercase;font-size:17px}
 .related{margin-top:14px;display:grid;gap:16px;grid-template-columns:35% 1fr}.related h2{margin:0;font-size:21px}
 .read .chart{border-block:1px solid #bbb;padding:18px 0;margin:25px 0}.chart h3{margin-bottom:16px;font-size:21px}
-.bar{display:grid;grid-template-columns:62px 1fr 76px;gap:10px;align-items:center;margin-bottom:11px;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;margin-bottom:11px;font-variant-numeric:tabular-nums}
 .bar i{display:block;height:25px;background:#526278}.bar+.bar i{background:#af0918}.bar b{text-align:right}
 .film video{object-fit:contain;background:#e8ebed;aspect-ratio:16/9}.jump{float:right;margin-top:17px}.film{border-top:2px solid #252525}
 .enlarge [data-asset="check"]{aspect-ratio:1.4}
@@ -45,6 +46,6 @@ dialog[open]{display:flex;flex-direction:column;align-items:center;justify-conte
  .read h1{font-size:clamp(30px,7.8vw,40px);line-height:1.1;margin-bottom:8px}.read p,.credits{font-size:17.5px;line-height:1.48}.read p.standfirst{font-size:19px}
  .read h2:not(.card h2){font-size:25px}.read figure{margin-block:20px}.read .byline{font-size:14px;margin-bottom:9px}.save{font-size:15px}
  .read .byline+figure{margin-top:0}.enlarge,.film video{width:calc(100% + 32px);margin-inline:-16px}
- .related{gap:12px}.related h2{font-size:18px}.read figcaption{font-size:14px}.film .jump{float:none;display:flex;margin-top:6px}.bar{font-size:14px;gap:6px;grid-template-columns:60px 1fr 54px}.read .enlarge [data-asset="laces"]{aspect-ratio:16/9}
+ .related{gap:12px}.related h2{font-size:18px}.read figcaption{font-size:14px}.film .jump{float:none;display:flex;margin-top:6px}.bar{font-size:13px;gap:6px;grid-template-columns:118px 1fr 52px}.read .enlarge [data-asset="laces"]{aspect-ratio:16/9}
 }
 @media print{.campaign,header,.primary,.rail,.back,.save,.next,.jump,.enlarge span{display:none}.read{width:auto;margin:0}.read figure{break-inside:avoid}footer nav{display:none}footer{display:block}}
