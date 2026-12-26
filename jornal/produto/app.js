@@ -490,7 +490,7 @@ document.addEventListener("DOMContentLoaded", () => {
       basket.reduce((n, x) => n + x.v.price, 0),
     );
     $("#bag .bag-total").hidden = !count;
-    $("#bag .bag-checkout").disabled = true;
+    $("#bag .bag-checkout").disabled = !count;
     $("#bag-discount").hidden = !count;
     $("#bag-savings").textContent = pounds(
       basket.reduce((sum, item) => sum + item.gift.price, 0),
@@ -570,6 +570,285 @@ document.addEventListener("DOMContentLoaded", () => {
       closeBag();
   };
   $("#bag .bag-head button").onclick = closeBag;
+
+  const KANGO_PUBLIC_KEY =
+    "kgo_pub_-VVJ5fgGp3PfASMw63nLpow9odfoql9wWmGb14BArKc";
+  const KANGO_API = "https://checkout.kangocheckout.com/api/v1/vitrine/";
+  const KANGO_COUNTRY = "GB";
+  const KANGO_LOCALE = "en";
+  const KANGO_PRODUCT_IDS = Object.freeze({
+    B75806: "e3feffed-bc48-4c46-879d-36369d8ce8c9",
+    B75807: "43eb6dfb-12fb-48ba-91a9-0046b8d7cd12",
+    ID1480: "a532bd34-874d-4f41-b1bc-db53fcd8d505",
+    ID1481: "8675bec2-7534-4d8e-9efa-e823f13a374e",
+    IG1024: "f7c475b9-30c7-4547-9677-261ee9fbcf69",
+    IH4882: "d12fa63f-f349-4a55-be42-544226f0989c",
+    JH8798: "55c21b52-5aea-4d3c-aeee-f5ae893ec05d",
+    JI2044: "4da0f395-3094-401d-b096-bb6c9a66d0d5",
+    JI3185: "e4bd0766-22ce-49bd-85e8-ec0634828a9e",
+    JR0890: "11c203df-c323-46d3-9dd9-8d37d76417b1",
+    JR0891: "a6566802-50f1-480f-87e9-16789cf99d07",
+    JS3830: "73a62fab-0d70-4555-b709-542e13cd8c1f",
+    KK2272: "88b656e6-5fb0-4d14-9553-ba367aa2deae",
+    KK2274: "dc748837-d7b3-4219-9a85-ca53d6713638",
+    KK2275: "068415b0-7cbf-44a8-86c5-d8fc939f41e3",
+    KK3274: "8ba1cb48-f657-41b9-a9b5-c67f51ffee4d",
+    KK3275: "4b8b5640-4ce4-4187-b3d6-140edcb7bd8d",
+    LA2431: "71fea228-2398-46a2-a944-b5ddecea4b51",
+    LA2455: "b9bdee84-dca1-40d6-86ce-f79436276e07",
+    LA2456: "164a08c1-8898-4ffe-8e84-d16889208d1e",
+    LB3470: "1c8b9585-a207-42b0-87a8-02706a5a1b6c",
+    LB3471: "b562f6c7-6e4c-4b01-8236-301a2df57fa0",
+    LB6311: "17616dd9-49d7-460b-b696-53b8df5dad66",
+    LB6327: "5c927e97-caae-4445-b395-06a7712e9ce7",
+    LB6328: "00ba6b6c-1f87-4477-9ad0-cddcca51de97",
+  });
+  const kangoAttributionKeys = [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content",
+    "utm_term",
+    "utm_id",
+    "src",
+    "sck",
+    "xcod",
+    "fbclid",
+    "gclid",
+    "gbraid",
+    "wbraid",
+    "ttclid",
+    "tblci",
+    "tbclid",
+    "msclkid",
+  ];
+  const kangoAttributionStorageKey = "kango-campaign-attributes-v1";
+  const kangoCartIdStorageKey = "kango-site-cart-id-v1";
+  const kangoProductCachePrefix = "kango-product-v1:" + KANGO_COUNTRY + ":";
+  const kangoProductCacheTtl = 5 * 60 * 1000;
+  const kangoProductRequests = new Map();
+
+  function kangoCampaignAttributes() {
+    const incoming = {};
+    try {
+      const params = new URLSearchParams(window.location.search);
+      for (const name of kangoAttributionKeys) {
+        const value = params.get(name);
+        if (value) incoming[name] = value;
+      }
+    } catch {}
+    let attributes = {};
+    try {
+      const stored = JSON.parse(
+        sessionStorage.getItem(kangoAttributionStorageKey) || "{}",
+      );
+      if (stored && typeof stored === "object") attributes = stored;
+    } catch {}
+    if (Object.keys(incoming).length) {
+      attributes = incoming;
+      try {
+        sessionStorage.setItem(
+          kangoAttributionStorageKey,
+          JSON.stringify(attributes),
+        );
+      } catch {}
+    }
+    try {
+      const fbp = document.cookie
+        .split("; ")
+        .find((entry) => entry.startsWith("_fbp="));
+      if (fbp) {
+        const value = decodeURIComponent(fbp.slice(5));
+        if (value) attributes.fbp = value;
+      }
+    } catch {}
+    return attributes;
+  }
+  kangoCampaignAttributes();
+
+  function kangoSiteCartId() {
+    const valid = /^[A-Za-z0-9_-]{32,128}$/;
+    try {
+      const existing = localStorage.getItem(kangoCartIdStorageKey);
+      if (existing && valid.test(existing)) return existing;
+    } catch {}
+    let id = "";
+    if (typeof crypto?.randomUUID === "function") {
+      id = (crypto.randomUUID() + crypto.randomUUID()).replaceAll("-", "");
+    } else if (typeof crypto?.getRandomValues === "function") {
+      const bytes = new Uint8Array(32);
+      crypto.getRandomValues(bytes);
+      id = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    if (valid.test(id)) {
+      try {
+        localStorage.setItem(kangoCartIdStorageKey, id);
+      } catch {}
+      return id;
+    }
+    return undefined;
+  }
+
+  const kangoNormalizeSize = (value) =>
+    String(value || "")
+      .trim()
+      .replaceAll("½", ".5")
+      .replace(/\s+/g, "");
+
+  async function kangoFetchProduct(productId) {
+    const cacheKey = kangoProductCachePrefix + productId;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+      if (
+        cached &&
+        Date.now() - cached.at < kangoProductCacheTtl &&
+        cached.product &&
+        Array.isArray(cached.product.variantes)
+      ) {
+        return cached.product;
+      }
+    } catch {}
+    if (kangoProductRequests.has(productId)) {
+      return kangoProductRequests.get(productId);
+    }
+    const request = (async () => {
+      const query = new URLSearchParams({
+        pais: KANGO_COUNTRY,
+        chave: KANGO_PUBLIC_KEY,
+      });
+      let response;
+      try {
+        response = await fetch(
+          KANGO_API + "produtos/" + encodeURIComponent(productId) + "?" + query,
+          { credentials: "omit", referrerPolicy: "no-referrer" },
+        );
+      } catch {
+        throw Error("Could not connect to checkout. Please try again.");
+      }
+      let data = null;
+      try {
+        data = await response.json();
+      } catch {}
+      if (!response.ok) {
+        throw Error(
+          data?.error?.message || "Could not load product availability.",
+        );
+      }
+      if (!data || !Array.isArray(data.variantes)) {
+        throw Error("Product availability could not be verified.");
+      }
+      try {
+        sessionStorage.setItem(
+          cacheKey,
+          JSON.stringify({ at: Date.now(), product: data }),
+        );
+      } catch {}
+      return data;
+    })();
+    kangoProductRequests.set(productId, request);
+    try {
+      return await request;
+    } finally {
+      kangoProductRequests.delete(productId);
+    }
+  }
+
+  function kangoMatchItem(productsById, shoe, ukSize) {
+    const productId = KANGO_PRODUCT_IDS[shoe?.id];
+    const product = productId ? productsById.get(productId) : null;
+    if (!productId || !product) {
+      throw Error("This colour is not currently available at checkout.");
+    }
+    const target = kangoNormalizeSize(ukSize);
+    const variant = product.variantes?.find(
+      (item) => kangoNormalizeSize(item.titulo) === target,
+    );
+    if (!variant) {
+      throw Error("UK size " + ukSize + " is not currently available at checkout.");
+    }
+    return { productId: product.id, variantId: variant.id, quantidade: 1 };
+  }
+
+  window.addEventListener("pageshow", () => {
+    $("#bag .bag-checkout").disabled = !basket.length;
+  });
+
+  $("#bag .bag-checkout").onclick = async () => {
+    const button = $("#bag .bag-checkout");
+    if (button.disabled || !basket.length) return;
+    button.disabled = true;
+    try {
+      const productIds = new Set();
+      for (const entry of basket) {
+        for (const shoe of [entry.v, entry.gift]) {
+          const productId = KANGO_PRODUCT_IDS[shoe?.id];
+          if (!productId) {
+            throw Error("This colour is not currently available at checkout.");
+          }
+          productIds.add(productId);
+        }
+      }
+      const fetched = await Promise.all(
+        [...productIds].map(async (id) => [id, await kangoFetchProduct(id)]),
+      );
+      const productsById = new Map(fetched);
+      const items = [];
+      for (const entry of basket) {
+        items.push(kangoMatchItem(productsById, entry.v, entry.size));
+        items.push(kangoMatchItem(productsById, entry.gift, entry.giftSize));
+      }
+      const grouped = new Map();
+      for (const item of items) {
+        const lineKey = item.productId + "/" + item.variantId;
+        const previous = grouped.get(lineKey);
+        if (previous) previous.quantidade += 1;
+        else grouped.set(lineKey, { ...item });
+      }
+      const payload = {
+        itens: [...grouped.values()],
+        pais: KANGO_COUNTRY,
+        idioma: KANGO_LOCALE,
+      };
+      const cartId = kangoSiteCartId();
+      if (cartId) payload.carrinhoDoSite = cartId;
+      const attributes = kangoCampaignAttributes();
+      if (Object.keys(attributes).length) payload.atributos = attributes;
+
+      let response;
+      try {
+        response = await fetch(KANGO_API + "carrinhos", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Kango-Key": KANGO_PUBLIC_KEY,
+          },
+          credentials: "omit",
+          body: JSON.stringify(payload),
+        });
+      } catch {
+        throw Error("Could not start the checkout. Please try again.");
+      }
+      let data = null;
+      try {
+        data = await response.json();
+      } catch {}
+      if (!response.ok) {
+        throw Error(
+          data?.error?.message ||
+            "Could not start the checkout. Please try again.",
+        );
+      }
+      if (!data?.checkoutUrl || new URL(data.checkoutUrl).protocol !== "https:") {
+        throw Error("Could not start the checkout. Please try again.");
+      }
+      window.location.assign(data.checkoutUrl);
+    } catch (error) {
+      button.disabled = !basket.length;
+      show("Checkout unavailable", "<p></p>");
+      inside.querySelector("p").textContent =
+        error?.message || "Could not start the checkout. Please try again.";
+    }
+  };
 
   for (const link of [bagIcon, bagFooter]) {
     link.setAttribute("aria-haspopup", "dialog");

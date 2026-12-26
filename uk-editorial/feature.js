@@ -156,6 +156,13 @@ document.addEventListener('click',e=>{
 addEventListener('popstate',()=>displayPage(true))
 addEventListener('hashchange',()=>displayPage(true))
 if(location.search){
+  try{
+    const attrKeys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','src','sck','xcod','fbclid','gclid','gbraid','wbraid','ttclid','tblci','tbclid','msclkid']
+    const incoming={}
+    const params=new URLSearchParams(location.search)
+    for(const k of attrKeys){const v=params.get(k);if(v)incoming[k]=v}
+    if(Object.keys(incoming).length)sessionStorage.setItem('kango-campaign-attributes-v1',JSON.stringify(incoming))
+  }catch{}
   for(const a of all('a[href^="/produto/"]')){
     try{
       const u=new URL(a.getAttribute('href'),location.href)
