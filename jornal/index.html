@@ -512,32 +512,94 @@ addEventListener('popstate',()=>displayPage(true))
 addEventListener('hashchange',()=>displayPage(true))
 {
   const attrKeys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','src','sck','xcod','fbclid','gclid','gbraid','wbraid','ttclid','tblci','tbclid','msclkid']
-  let savedAttrs={}
-  try{
-    const raw=JSON.parse(sessionStorage.getItem('kango-campaign-attributes-v1')||'{}')
-    if(raw&&typeof raw==='object')savedAttrs=raw
-  }catch{}
-  if(location.search){
+  const storageKey='kango-campaign-attributes-v1'
+  const cleanVal=v=>v&&v!=='null'&&v!=='undefined'?String(v):''
+  const readUtmifyStorage=key=>{
     try{
-      const incoming={}
-      const params=new URLSearchParams(location.search)
-      for(const k of attrKeys){const v=params.get(k);if(v)incoming[k]=v}
-      if(Object.keys(incoming).length){
-        savedAttrs=incoming
-        sessionStorage.setItem('kango-campaign-attributes-v1',JSON.stringify(incoming))
+      const val=cleanVal(localStorage.getItem(key))
+      if(!val)return ''
+      const exp=localStorage.getItem(key+'_exp')
+      if(exp&&new Date(exp)<new Date())return ''
+      return val
+    }catch{return ''}
+  }
+  const readUtmifyLeadId=()=>{
+    try{
+      for(const k of ['lead','lead-google','lead-kwai','lead-tiktok','lead-taboola','lead-outbrain']){
+        const raw=localStorage.getItem(k)
+        if(!raw)continue
+        const parsed=JSON.parse(raw)
+        if(parsed&&parsed._id)return String(parsed._id)
       }
     }catch{}
+    return ''
   }
-  const forward=new URLSearchParams(location.search)
-  for(const [k,v] of Object.entries(savedAttrs))if(v&&!forward.has(k))forward.set(k,v)
-  if([...forward.keys()].length){
+  function collectAttribution(){
+    let attrs={}
+    try{
+      const raw=JSON.parse(sessionStorage.getItem(storageKey)||'{}')
+      if(raw&&typeof raw==='object')attrs={...raw}
+    }catch{}
+    for(const k of attrKeys){
+      if(!attrs[k]){const v=readUtmifyStorage(k);if(v)attrs[k]=v}
+    }
+    if(location.search){
+      try{
+        const incoming={}
+        const params=new URLSearchParams(location.search)
+        for(const k of attrKeys){const v=cleanVal(params.get(k));if(v)incoming[k]=v}
+        if(Object.keys(incoming).length)attrs=incoming
+      }catch{}
+    }
+    try{
+      const up=window.utmParams
+      if(up&&typeof up.get==='function'){
+        for(const k of attrKeys){
+          const v=cleanVal(up.get(k))
+          if(!v)continue
+          if(k==='utm_source'&&attrs.utm_source&&/^organic(?:jLj|$)/i.test(v)&&!/^organic(?:jLj|$)/i.test(attrs.utm_source))continue
+          attrs[k]=v
+        }
+      }
+    }catch{}
+    const leadId=readUtmifyLeadId()
+    if(leadId&&attrs.utm_source&&!attrs.utm_source.includes('jLj')){
+      attrs.utm_source=attrs.utm_source+'jLj'+leadId
+    }
+    if(Object.keys(attrs).length){
+      try{sessionStorage.setItem(storageKey,JSON.stringify(attrs))}catch{}
+    }
+    return attrs
+  }
+  function syncProductLinks(){
+    const attrs=collectAttribution()
+    const forward=new URLSearchParams(location.search)
+    for(const [k,v] of Object.entries(attrs))if(v)forward.set(k,v)
+    if(![...forward.keys()].length)return
     for(const a of all('a[href^="/produto/"]')){
       try{
         const u=new URL(a.getAttribute('href'),location.href)
-        for(const [k,v] of forward)if(!u.searchParams.has(k))u.searchParams.set(k,v)
+        for(const [k,v] of forward)u.searchParams.set(k,v)
         a.href=u.pathname+u.search+u.hash
       }catch{}
     }
+  }
+  syncProductLinks()
+  addEventListener('load',syncProductLinks)
+  for(const ev of ['pointerdown','click','auxclick']){
+    document.addEventListener(ev,e=>{
+      const a=e.target.closest('a[href^="/produto/"]')
+      if(!a)return
+      const attrs=collectAttribution()
+      const forward=new URLSearchParams(location.search)
+      for(const [k,v] of Object.entries(attrs))if(v)forward.set(k,v)
+      if(![...forward.keys()].length)return
+      try{
+        const u=new URL(a.getAttribute('href'),location.href)
+        for(const [k,v] of forward)u.searchParams.set(k,v)
+        a.href=u.pathname+u.search+u.hash
+      }catch{}
+    },true)
   }
 }
 displayPage()

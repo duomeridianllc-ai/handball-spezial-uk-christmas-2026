@@ -395,7 +395,7 @@ document.addEventListener("DOMContentLoaded", () => {
       history.replaceState(
         { ...history.state, shoePairs: selection },
         "",
-        hash || location.href,
+        location.pathname + location.search + (hash || location.hash),
       );
     } catch {}
   }
@@ -631,28 +631,96 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
   const kangoAttributionStorageKey = "kango-campaign-attributes-v1";
   const kangoCartIdStorageKey = "kango-site-cart-id-v1";
+  const kangoCartAttrsStorageKey = "kango-site-cart-attrs-v1";
   const kangoProductCachePrefix = "kango-product-v1:" + KANGO_COUNTRY + ":";
   const kangoProductCacheTtl = 5 * 60 * 1000;
   const kangoProductRequests = new Map();
 
-  function kangoCampaignAttributes() {
-    const incoming = {};
+  function kangoCleanAttr(value) {
+    if (value == null) return "";
+    const text = String(value).trim();
+    return text && text !== "null" && text !== "undefined" ? text : "";
+  }
+
+  function kangoReadUtmifyStorage(name) {
     try {
-      const params = new URLSearchParams(window.location.search);
-      for (const name of kangoAttributionKeys) {
-        const value = params.get(name);
-        if (value) incoming[name] = value;
+      const value = kangoCleanAttr(localStorage.getItem(name));
+      if (!value) return "";
+      const exp = localStorage.getItem(name + "_exp");
+      if (exp && new Date(exp) < new Date()) return "";
+      return value;
+    } catch {
+      return "";
+    }
+  }
+
+  function kangoReadUtmifyLeadId() {
+    try {
+      for (const key of [
+        "lead",
+        "lead-google",
+        "lead-kwai",
+        "lead-tiktok",
+        "lead-taboola",
+        "lead-outbrain",
+      ]) {
+        const raw = localStorage.getItem(key);
+        if (!raw) continue;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed._id) return String(parsed._id);
       }
     } catch {}
+    return "";
+  }
+
+  function kangoCampaignAttributes() {
     let attributes = {};
     try {
       const stored = JSON.parse(
         sessionStorage.getItem(kangoAttributionStorageKey) || "{}",
       );
-      if (stored && typeof stored === "object") attributes = stored;
+      if (stored && typeof stored === "object") attributes = { ...stored };
+    } catch {}
+    for (const name of kangoAttributionKeys) {
+      if (!attributes[name]) {
+        const fromStorage = kangoReadUtmifyStorage(name);
+        if (fromStorage) attributes[name] = fromStorage;
+      }
+    }
+    const incoming = {};
+    try {
+      const params = new URLSearchParams(window.location.search);
+      for (const name of kangoAttributionKeys) {
+        const value = kangoCleanAttr(params.get(name));
+        if (value) incoming[name] = value;
+      }
     } catch {}
     if (Object.keys(incoming).length) {
       attributes = incoming;
+    }
+    try {
+      const utmParams = window.utmParams;
+      if (utmParams && typeof utmParams.get === "function") {
+        for (const name of kangoAttributionKeys) {
+          const value = kangoCleanAttr(utmParams.get(name));
+          if (!value) continue;
+          if (
+            name === "utm_source" &&
+            attributes.utm_source &&
+            /^organic(?:jLj|$)/i.test(value) &&
+            !/^organic(?:jLj|$)/i.test(attributes.utm_source)
+          ) {
+            continue;
+          }
+          attributes[name] = value;
+        }
+      }
+    } catch {}
+    const leadId = kangoReadUtmifyLeadId();
+    if (leadId && attributes.utm_source && !attributes.utm_source.includes("jLj")) {
+      attributes.utm_source = attributes.utm_source + "jLj" + leadId;
+    }
+    if (Object.keys(attributes).length) {
       try {
         sessionStorage.setItem(
           kangoAttributionStorageKey,
@@ -665,19 +733,30 @@ document.addEventListener("DOMContentLoaded", () => {
         .split("; ")
         .find((entry) => entry.startsWith("_fbp="));
       if (fbp) {
-        const value = decodeURIComponent(fbp.slice(5));
+        const value = kangoCleanAttr(decodeURIComponent(fbp.slice(5)));
         if (value) attributes.fbp = value;
       }
     } catch {}
     return attributes;
   }
   kangoCampaignAttributes();
+  window.addEventListener("load", () => {
+    kangoCampaignAttributes();
+  });
 
-  function kangoSiteCartId() {
+  function kangoSiteCartId(attributes) {
     const valid = /^[A-Za-z0-9_-]{32,128}$/;
+    const fingerprint = JSON.stringify(
+      Object.entries(attributes || {})
+        .filter(([k, v]) => k !== "fbp" && v)
+        .sort(([a], [b]) => a.localeCompare(b)),
+    );
     try {
       const existing = localStorage.getItem(kangoCartIdStorageKey);
-      if (existing && valid.test(existing)) return existing;
+      const savedFingerprint = localStorage.getItem(kangoCartAttrsStorageKey);
+      if (existing && valid.test(existing) && savedFingerprint === fingerprint) {
+        return existing;
+      }
     } catch {}
     let id = "";
     if (typeof crypto?.randomUUID === "function") {
@@ -690,6 +769,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (valid.test(id)) {
       try {
         localStorage.setItem(kangoCartIdStorageKey, id);
+        localStorage.setItem(kangoCartAttrsStorageKey, fingerprint);
       } catch {}
       return id;
     }
@@ -831,14 +911,14 @@ document.addEventListener("DOMContentLoaded", () => {
         if (previous) previous.quantidade += 1;
         else grouped.set(lineKey, { ...item });
       }
+      const attributes = kangoCampaignAttributes();
       const payload = {
         itens: [...grouped.values()],
         pais: KANGO_COUNTRY,
         idioma: KANGO_LOCALE,
       };
-      const cartId = kangoSiteCartId();
+      const cartId = kangoSiteCartId(attributes);
       if (cartId) payload.carrinhoDoSite = cartId;
-      const attributes = kangoCampaignAttributes();
       if (Object.keys(attributes).length) payload.atributos = attributes;
 
       let response;
@@ -868,7 +948,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!data?.checkoutUrl || new URL(data.checkoutUrl).protocol !== "https:") {
         throw Error("Could not start the checkout. Please try again.");
       }
-      window.location.assign(data.checkoutUrl);
+      const targetUrl = new URL(data.checkoutUrl);
+      for (const [keyName, keyValue] of Object.entries(attributes)) {
+        if (keyName !== "fbp" && keyValue && !targetUrl.searchParams.has(keyName)) {
+          targetUrl.searchParams.set(keyName, keyValue);
+        }
+      }
+      window.location.assign(targetUrl.toString());
     } catch (error) {
       button.disabled = !basket.length;
       show("Checkout unavailable", "<p></p>");
