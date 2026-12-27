@@ -155,20 +155,34 @@ document.addEventListener('click',e=>{
 })
 addEventListener('popstate',()=>displayPage(true))
 addEventListener('hashchange',()=>displayPage(true))
-if(location.search){
+{
+  const attrKeys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','src','sck','xcod','fbclid','gclid','gbraid','wbraid','ttclid','tblci','tbclid','msclkid']
+  let savedAttrs={}
   try{
-    const attrKeys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','src','sck','xcod','fbclid','gclid','gbraid','wbraid','ttclid','tblci','tbclid','msclkid']
-    const incoming={}
-    const params=new URLSearchParams(location.search)
-    for(const k of attrKeys){const v=params.get(k);if(v)incoming[k]=v}
-    if(Object.keys(incoming).length)sessionStorage.setItem('kango-campaign-attributes-v1',JSON.stringify(incoming))
+    const raw=JSON.parse(sessionStorage.getItem('kango-campaign-attributes-v1')||'{}')
+    if(raw&&typeof raw==='object')savedAttrs=raw
   }catch{}
-  for(const a of all('a[href^="/produto/"]')){
+  if(location.search){
     try{
-      const u=new URL(a.getAttribute('href'),location.href)
-      for(const [k,v] of new URLSearchParams(location.search))if(!u.searchParams.has(k))u.searchParams.set(k,v)
-      a.href=u.pathname+u.search+u.hash
+      const incoming={}
+      const params=new URLSearchParams(location.search)
+      for(const k of attrKeys){const v=params.get(k);if(v)incoming[k]=v}
+      if(Object.keys(incoming).length){
+        savedAttrs=incoming
+        sessionStorage.setItem('kango-campaign-attributes-v1',JSON.stringify(incoming))
+      }
     }catch{}
+  }
+  const forward=new URLSearchParams(location.search)
+  for(const [k,v] of Object.entries(savedAttrs))if(v&&!forward.has(k))forward.set(k,v)
+  if([...forward.keys()].length){
+    for(const a of all('a[href^="/produto/"]')){
+      try{
+        const u=new URL(a.getAttribute('href'),location.href)
+        for(const [k,v] of forward)if(!u.searchParams.has(k))u.searchParams.set(k,v)
+        a.href=u.pathname+u.search+u.hash
+      }catch{}
+    }
   }
 }
 displayPage()

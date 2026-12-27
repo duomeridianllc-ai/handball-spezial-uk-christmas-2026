@@ -579,36 +579,36 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#bag .bag-head button").onclick = closeBag;
 
   const KANGO_PUBLIC_KEY =
-    "kgo_pub_-VVJ5fgGp3PfASMw63nLpow9odfoql9wWmGb14BArKc";
+    "kgo_pub_G5IRMR_2qVuxlVSopYvhrY3aPSHT1kjnRvc4aPZ92LE";
   const KANGO_API = "https://checkout.kangocheckout.com/api/v1/vitrine/";
   const KANGO_COUNTRY = "GB";
   const KANGO_LOCALE = "en";
   const KANGO_PRODUCT_IDS = Object.freeze({
-    B75806: "e3feffed-bc48-4c46-879d-36369d8ce8c9",
-    B75807: "43eb6dfb-12fb-48ba-91a9-0046b8d7cd12",
-    ID1480: "a532bd34-874d-4f41-b1bc-db53fcd8d505",
-    ID1481: "8675bec2-7534-4d8e-9efa-e823f13a374e",
-    IG1024: "f7c475b9-30c7-4547-9677-261ee9fbcf69",
-    IH4882: "d12fa63f-f349-4a55-be42-544226f0989c",
-    JH8798: "55c21b52-5aea-4d3c-aeee-f5ae893ec05d",
-    JI2044: "4da0f395-3094-401d-b096-bb6c9a66d0d5",
-    JI3185: "e4bd0766-22ce-49bd-85e8-ec0634828a9e",
-    JR0890: "11c203df-c323-46d3-9dd9-8d37d76417b1",
-    JR0891: "a6566802-50f1-480f-87e9-16789cf99d07",
-    JS3830: "73a62fab-0d70-4555-b709-542e13cd8c1f",
-    KK2272: "88b656e6-5fb0-4d14-9553-ba367aa2deae",
-    KK2274: "dc748837-d7b3-4219-9a85-ca53d6713638",
-    KK2275: "068415b0-7cbf-44a8-86c5-d8fc939f41e3",
-    KK3274: "8ba1cb48-f657-41b9-a9b5-c67f51ffee4d",
-    KK3275: "4b8b5640-4ce4-4187-b3d6-140edcb7bd8d",
-    LA2431: "71fea228-2398-46a2-a944-b5ddecea4b51",
-    LA2455: "b9bdee84-dca1-40d6-86ce-f79436276e07",
-    LA2456: "164a08c1-8898-4ffe-8e84-d16889208d1e",
-    LB3470: "1c8b9585-a207-42b0-87a8-02706a5a1b6c",
-    LB3471: "b562f6c7-6e4c-4b01-8236-301a2df57fa0",
-    LB6311: "17616dd9-49d7-460b-b696-53b8df5dad66",
-    LB6327: "5c927e97-caae-4445-b395-06a7712e9ce7",
-    LB6328: "00ba6b6c-1f87-4477-9ad0-cddcca51de97",
+    B75806: "036205c5-0341-4baa-8bf6-55ad0a590520",
+    B75807: "b5e7da78-1ef6-4f95-b9ef-3bf086a3f272",
+    ID1480: "bf9dca97-7317-416a-8f80-b9c357910ba4",
+    ID1481: "7072a4dd-fa93-44ac-b50a-bcc89d5b0b33",
+    IG1024: "df78261d-6551-4b3a-a7f6-1fd1e4a49f93",
+    IH4882: "d66cc6be-2209-4644-a7a2-9ed0a42bd316",
+    JH8798: "d86ce855-de57-4e22-a0d6-cbce3ec3fd00",
+    JI2044: "862b3fff-f5d2-4a21-bd8c-7e016ab4c930",
+    JI3185: "6263db3e-0203-4a58-be7a-1364f0b158be",
+    JR0890: "9e3deedb-8661-4c9e-b356-14b287172738",
+    JR0891: "1594457a-f675-4971-b6ca-8fa7ea9267a7",
+    JS3830: "82a856f3-5d31-462c-acf6-0cc4f02e0e4e",
+    KK2272: "a6ac8204-bbe3-4384-8335-bd60aa6cf7f2",
+    KK2274: "b519f51f-61ec-4614-9502-ea028ad905b7",
+    KK2275: "25a335f2-1ba1-48c4-bab7-8856dc46e4bf",
+    KK3274: "8fb77013-f99f-4676-9e68-b5da40fa3065",
+    KK3275: "8f07f6b8-7f51-4944-bce8-3e4858766324",
+    LA2431: "9327356d-98c5-4cc9-90dc-42ee4eb6c551",
+    LA2455: "a0001507-c2c3-4ef2-94ec-6f14c201b23a",
+    LA2456: "9516e979-3f1d-4d92-921a-46281439bcd1",
+    LB3470: "69c696fd-3317-4eb2-a4a9-62098752f3cf",
+    LB3471: "6f284f34-11f4-478b-88f2-6d7c321c9cdc",
+    LB6311: "3e2a7891-6200-497d-baa8-d54d23aa98f5",
+    LB6327: "41c8e55f-764b-423d-8b44-195bb83e3efd",
+    LB6328: "14d87805-311f-43ab-831a-18e5ee6724f3",
   });
   const kangoAttributionKeys = [
     "utm_source",
