@@ -130,7 +130,7 @@ function displayPage(restore=false){
  const page=pages.find(p=>p.id===id)||(id==='second-film'?$('#films'):$('#top'))
  for(const p of pages)p.hidden=p!==page
  const title=page.querySelector('h1').textContent.trim()
- document.title=page.id==='top'?originalTitle:title+' | UK Year-End Edition'
+ document.title=page.id==='top'?originalTitle:title+' | The London Post'
  for(const a of all('.rail a')){
   if(a.hash==='#'+page.id)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')

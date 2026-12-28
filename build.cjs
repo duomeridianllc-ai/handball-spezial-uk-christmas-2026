@@ -74,7 +74,7 @@ function card(s,kind='',pic=true,desc=true){
  const img=pic?'<div class="tile">'+src+(s.key?'<span class="play">'+play+'</span>':'')+'</div>':''
  return '<a class="card '+kind+'" href="#'+s.id+'">'+img+'<div class="card-copy"><h2>'+s.title+'</h2>'+(desc?'<p>'+s.deck+'</p>':'')+meta(s)+'</div></a>'
 }
-const back='<a href="#top" class="back">'+arrow+' UK Year-End Edition</a>'
+const back='<a href="#top" class="back">'+arrow+' The London Post</a>'
 // Worked example for the UK 2-for-1 Samba OG flash sale.
 const examplePrice=95
 const totals=[['Full price (2 pairs)',examplePrice*2],['UK flash sale (2 for 1)',examplePrice]]
